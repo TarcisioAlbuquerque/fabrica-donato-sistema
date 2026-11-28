@@ -46,3 +46,8 @@
 - Se confirmó que la identificación de cajas por sabor durante la producción y el almacenamiento seguirá siendo manual e independiente del sistema; la aplicación no generará esas etiquetas.
 - Se diferenció ese procedimiento del flujo de etiquetas de pedidos surtidos: el sistema las genera al confirmar el pedido y la persona responsable decide cuándo imprimirlas manualmente en la Xprinter.
 - Las etiquetas individuales de paquetes continúan siendo un tercer formato físico, impreso en hojas normales mediante impresora convencional.
+
+## 2026-11-28 — Preparación completa de pedidos y roles genéricos
+- Se confirmó que no se preparan pedidos parcialmente. Si falta un producto o cantidad, se espera hasta disponer del pedido completo, incluso cuando se espera producción del mismo día.
+- Una vez completo, la persona responsable prepara el pedido entero y lo marca «Listo» al terminar. No se incorpora registro de separaciones parciales.
+- Se aclaró que los nombres personales mencionados durante el relevamiento solo sirven para identificar las funciones actuales; la aplicación utilizará roles/permisos funcionales genéricos, no nombres personales como parte de la lógica.
