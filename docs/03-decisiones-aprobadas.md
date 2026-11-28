@@ -9,15 +9,15 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 | D-003 | Sistema y app cliente íntegramente en español | Aplica a toda la interfaz y mensajes. |
 | D-004 | Donatto se presenta principalmente como fábrica de talitas | Grisines solo para distribuidores específicos autorizados. |
 | D-005 | Catálogo general oculta grisines | Permiso individual; ocultamiento en toda la interfaz y bloqueo backend. |
-| D-006 | Talitas: cajas de 50 paquetes, excepto Mix de semillas con 60 | Se admiten cajas y unidades sueltas combinadas. |
-| D-007 | Grisines: cajas de 50 paquetes y pedidos surtidos/personalizados | Solo siete sabores y clientes autorizados. |
+| D-006 | Talitas: cajas operativas de 50 paquetes, excepto Mix de semillas con 60 | Cantidad por caja configurable por administración para cada sabor/producto. Se admiten cajas y unidades sueltas combinadas. |
+| D-007 | Grisines: cajas operativas de 55 paquetes, excepto Mix de semillas con 60 | Corrige el dato anterior de 50 paquetes por caja. Cantidad configurable por administración para cada sabor/producto. Solo siete sabores y clientes autorizados. |
 | D-008 | No crear módulo financiero | Precios particulares y gestión financiera quedan con Vani. |
 | D-009 | Producción diaria flexible | Combinar libremente cantidades de tandas por sabor; no limitar a combinaciones fijas. |
 | D-010 | 2 recetas equivalen a 1 carro | Relación operativa usada para planificación. |
-| D-011 | Rendimientos por tanda son estimaciones | 4≈2 cajas; 6≈3 cajas conservadoras (a veces 3–4); 8≈5 cajas. No son stock real. |
-| D-012 | Stock mínimo de producto terminado: 2 cajas por sabor | Aplicar excepción de 60 paquetes/caja a Mix de semillas. |
+| D-011 | Rendimientos por tanda son estimaciones | 4≈2 cajas; 6≈3 cajas conservadoras (a veces 3–4); 8≈5 cajas. No son stock real ni garantías. |
+| D-012 | Mínimos de productos terminados configurables por administración | Reemplaza la referencia anterior de mínimo fijo de 2 cajas por sabor. |
 | D-013 | Corte de planificación del día siguiente: 12:00–13:00 | La masa se prepara el día anterior. |
-| D-014 | Producción real se registra por conteo final | Cajas completas y unidades sueltas por sabor. |
+| D-014 | Producción real se registra por conteo final de jornada | Cajas completas y paquetes sueltos por sabor. |
 | D-015 | La producción en marcha no es inventario | Solo producción real terminada y registrada aumenta stock físico. |
 | D-016 | Líquidos de recetas y cálculos en gramos | Agua, aceite y cualquier otro líquido; no asumir densidades ni conversiones. |
 | D-017 | Separar receta base, ajuste de planificación y consumo real | Aplica especialmente a agua y levadura. |
@@ -33,8 +33,16 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 | D-027 | Cliente indica fecha deseada, Donatto confirma | No se considera fecha garantizada antes de confirmación. |
 | D-028 | Panel administrativo en una pantalla por secciones | Pedidos, entregas/retiros, producción, inventario, notificaciones e incidencias. |
 | D-029 | Roles funcionales con permisos configurables | No vincular lógica a nombres personales. |
-
-| D-030 | Criterio inicial de mínimo general de 1 kg por materia prima | **Reemplazada por D-031** tras precisar que los mínimos dependen del tipo de ingrediente. Se conserva como antecedente, no como regla vigente. |
-
-| D-031 | Umbrales de reposición diferenciados por tipo de materia prima | Condimentos/secundarios: mínimo orientativo de 1 a 1,5 kg, configurable por ingrediente. Principales (harina, aceite, levadura, entre otros): cobertura de 3 a 4 producciones completas según recetas y planificación. Alertar con anticipación para permitir la compra. |
-| D-032 | Seguimiento de sugerencias, compras y recepciones | Administración registra «Comprado» cuando efectúa la compra y «Llegó» cuando arriba. La entrada efectiva de recepción registra cantidades y datos de lote/fechas y actualiza inventario; marcar comprado o llegado por sí solo no aumenta stock. |
+| D-030 | Criterio inicial de mínimo uniforme de 1 kg por materia prima | Reemplazado por criterios configurables; se conserva solo como antecedente histórico. |
+| D-031 | Los umbrales y criterios de reposición de materias primas son configurables | Administración define mínimos, márgenes, niveles de alerta y anticipación por ingrediente. Referencias como 1–1,5 kg o cobertura de 3–4 producciones son ejemplos, no reglas fijas. |
+| D-032 | Seguimiento de sugerencias, compras y recepciones | Registrar compra y recepción; solo la entrada efectiva actualiza inventario. Se admiten recepciones parciales y diferencias. |
+| D-033 | Inventario de producto terminado basado en paquete individual | Mostrar cajas cerradas, paquetes sueltos y total de paquetes; total = cajas × paquetes por caja + sueltos. |
+| D-034 | Apertura de cajas actualiza presentación sin perder unidades | Retirar paquetes de una caja cerrada recalcula cajas cerradas y sueltos; pedidos y reservas se controlan por paquete. |
+| D-035 | Cantidad por caja configurable por producto/sabor | Valores actuales: talitas 50 salvo Mix 60; grisines 55 salvo Mix 60. |
+| D-036 | Producto terminado dañado se descarta directamente | No se aprovecha ni se reincorpora a producción. Registrar cantidad, producto/sabor, lote si existe, fecha, responsable y observaciones. |
+| D-037 | Conteo físico y conciliación documentados | Contar cajas y sueltos, calcular paquetes, comparar, registrar motivo/responsable/fecha y conservar historial. Administración revisa/autoriza según permisos. Considerar movimientos durante el conteo. |
+| D-038 | Panel de producción simple con producción actual y sugerencia para el día siguiente | No construir planificador avanzado de múltiples jornadas. Mostrar producción de hoy y sugerencia para mañana. |
+| D-039 | Prioridades de sugerencia de producción | 1) faltantes de pedidos confirmados; 2) productos bajo mínimos configurados; 3) otras necesidades agregadas por administración. La decisión final es administrativa. |
+| D-040 | La producción se cierra como una jornada completa | No finalizar sabores individualmente. Al cierre se registran resultados reales de todos los sabores y recién entonces se actualiza el inventario. |
+| D-041 | Incorporar especialidades multidisciplinarias al desarrollo | Procesos industriales, producción, inventario/abastecimiento, UX/UI, arquitectura/desarrollo, seguridad y QA. Son roles de revisión, no una afirmación de contratación de personas. |
+| D-042 | El diseño se acepta globalmente al finalizar el planeamiento | Continuar módulo por módulo sin exigir aprobación aislada de cada parámetro menor; conservar estados y decisiones. |
