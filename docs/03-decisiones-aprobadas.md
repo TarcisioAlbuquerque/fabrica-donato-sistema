@@ -50,3 +50,6 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 | D-043 | Un pedido permanece «En preparación» hasta estar completo y físicamente armado | Si falta algún producto, incluso por estar pendiente de producción, no se marca «Listo». «Listo» solo indica que todos los productos y cantidades fueron preparados. |
 
 | D-044 | La identificación de cajas por sabor durante producción/almacenamiento sigue siendo manual e independiente del sistema | No generar estas etiquetas desde la aplicación. Se mantiene separado el flujo de etiquetas de pedidos surtidos, que sí se generan desde el sistema y se imprimen manualmente con Xprinter. Las etiquetas individuales de paquetes usan impresora convencional. |
+
+| D-045 | Los pedidos se preparan únicamente cuando están completos | No se inicia preparación física parcial. Si falta algún producto/cantidad, se espera hasta disponer de todo el pedido; luego se prepara completo y la persona responsable lo marca «Listo» al finalizar. No se requiere registrar separaciones parciales. |
+| D-046 | La aplicación utiliza roles y permisos funcionales, no nombres personales | Los nombres mencionados durante el relevamiento solo identifican quién cumple una función actualmente. La lógica, interfaz y permisos del sistema deben referirse a funciones genéricas configurables. |
