@@ -12,3 +12,8 @@
 - El nombre correcto de la fábrica es **Donatto** (con doble «t»).
 - Se corrigió la denominación en toda la documentación del proyecto.
 - El repositorio actual conserva su URL: `TarcisioAlbuquerque/fabrica-donato-sistema`. El nombre del repositorio es un identificador técnico; el nombre comercial correcto de la fábrica es Donatto.
+
+## 2026-11-28 — Umbral mínimo de materias primas
+- Se aprobó un mínimo individual de 1 kg para cada materia prima.
+- Al llegar a 1 kg o menos, el sistema debe alertar y sugerir la compra del ingrediente correspondiente.
+- Se mantiene pendiente definir cómo aplicar el umbral cuando la unidad de recepción/conteo no sea de masa, sin inventar conversiones.
