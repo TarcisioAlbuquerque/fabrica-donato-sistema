@@ -41,3 +41,8 @@
 - Si falta algún producto o todavía no está disponible porque está pendiente de producción, el pedido permanece «En preparación».
 - «Listo» se asigna únicamente cuando todos los productos y cantidades están disponibles y físicamente preparados. Tener stock disponible no equivale a pedido preparado.
 - Se actualizó el pendiente para no asumir si se adelanta el armado físico parcial mientras se espera un producto faltante.
+
+## 2026-11-28 — Separación de los flujos de etiquetas
+- Se confirmó que la identificación de cajas por sabor durante la producción y el almacenamiento seguirá siendo manual e independiente del sistema; la aplicación no generará esas etiquetas.
+- Se diferenció ese procedimiento del flujo de etiquetas de pedidos surtidos: el sistema las genera al confirmar el pedido y la persona responsable decide cuándo imprimirlas manualmente en la Xprinter.
+- Las etiquetas individuales de paquetes continúan siendo un tercer formato físico, impreso en hojas normales mediante impresora convencional.
