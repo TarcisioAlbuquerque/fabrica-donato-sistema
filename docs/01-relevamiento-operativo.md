@@ -141,8 +141,9 @@ Mermas, vencidos y descartes: definición pendiente.
 - Para retiro en fábrica, registrar entrega/retiro y el evento.
 - Los clientes indican fecha deseada; Donatto confirma. La fecha no es garantizada hasta ser confirmada.
 
-### Umbral mínimo de materias primas
-- Cada materia prima tendrá un umbral mínimo de 1 kg.
-- Al llegar a 1 kg o menos, el sistema debe emitir una alerta de reposición y generar una sugerencia de compra.
-- La alerta se aplica individualmente a cada ingrediente; no se compensa el faltante de uno con el excedente de otro.
-- Se mantienen las reglas existentes: las unidades de compra/recepción pueden ser distintas de las unidades de consumo y no se asumirán conversiones no confirmadas.
+### Criterios de stock mínimo de materias primas
+- Los condimentos e ingredientes secundarios tendrán un umbral mínimo orientativo de entre 1 kg y 1,5 kg por ingrediente. El umbral aplicable debe poder definirse individualmente, dentro de ese criterio.
+- Para ingredientes principales de producción, como harina, aceite y levadura, el umbral no será una cantidad fija universal: se calculará según el consumo necesario para sostener entre 3 y 4 producciones completas.
+- El objetivo es emitir la alerta con anticipación suficiente para que administración pueda comprar antes de comprometer la continuidad de producción.
+- El sistema calculará necesidades con las recetas y la planificación de producción, y presentará sugerencias de compra. Administración decide qué comprar y en qué cantidad.
+- No asumir conversiones entre unidades de consumo y compra/recepción; las equivalencias deben estar confirmadas.
