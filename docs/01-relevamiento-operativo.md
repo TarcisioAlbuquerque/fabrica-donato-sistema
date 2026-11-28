@@ -44,7 +44,8 @@ Sabores habilitados para esta línea:
 - Orégano
 
 Presentación aproximada: 140 g por paquete.
-- Cajas de 50 paquetes por sabor.
+- Valores operativos actuales: 55 paquetes por caja para todos los sabores excepto Mix de semillas, que contiene 60.
+- La cantidad de paquetes por caja es configurable por administración para cada producto/sabor.
 - También se admiten pedidos surtidos/personalizados con cantidades variables.
 - La autorización se concede individualmente a cada cliente.
 
@@ -120,9 +121,9 @@ El consumo estimado no descuenta automáticamente el stock de materias primas. P
 ## Recepción e inventario
 Existe una planilla separada de recepción para registrar ingresos: proveedor, cantidad, fecha de recepción, fecha de fabricación, vencimiento y otros datos. La recepción actualiza inventario general y conserva historial.
 
-Stock mínimo deseado de productos terminados: 2 cajas por sabor. Mix de semillas equivale a 60 paquetes por caja; los demás sabores, 50. El stock físico real se relevará posteriormente.
+Los mínimos de productos terminados y los criterios de alerta/reposición son configurables por administración; no hay un mínimo fijo obligatorio. El stock físico real se relevará posteriormente.
 
-Mermas, vencidos y descartes: definición pendiente.
+Los productos terminados dañados se descartan directamente; no se aprovechan ni se reincorporan a producción. El descarte se registra en el sistema como movimiento de inventario.
 
 ## Preparación y etiquetas
 - Cate/Cati suele preparar pedidos y transcribir sabor, cantidad y cliente a etiquetas adhesivas de cajas.
