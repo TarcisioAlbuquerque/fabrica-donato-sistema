@@ -114,11 +114,19 @@ Al final de la jornada se registra conteo real por sabor en cajas completas y un
 - Queso rallado: estimación promedio de 900 g por carro, variable; 2 recetas por carro.
 - El consumo estimado no descuenta automáticamente el inventario de materias primas en esta etapa. Puede compararse con el último conteo físico para señalar faltantes posibles.
 - La sugerencia de compra contempla dos motivos: cubrir producción planificada y reponer inventario/reserva.
-- Cada materia prima tiene un mínimo de 1 kg. Al llegar a 1 kg o menos, el sistema alerta individualmente y sugiere reponer ese ingrediente.
+- Los condimentos e ingredientes secundarios tendrán un umbral mínimo orientativo entre 1 kg y 1,5 kg, configurable por ingrediente.
+- Para ingredientes principales (por ejemplo, harina, aceite y levadura), el sistema calculará el umbral según el consumo estimado para mantener una cobertura de entre 3 y 4 producciones completas.
+- Las alertas deben anticipar la necesidad de compra para dar tiempo a administración a gestionar el abastecimiento.
+- El sistema prepara sugerencias; administración decide qué comprar y en qué cantidad.
 - El sistema sugiere; administración decide qué y cuánto comprar. No genera órdenes automáticas a proveedores ni modifica inventario por sugerir una compra.
 
-## 7. Recepción de materias primas
-Registrar proveedor, cantidad, fecha de recepción, fecha de fabricación, vencimiento y demás datos operativos confirmados. La recepción actualiza inventario general y conserva historial.
+## 7. Compras y recepción de materias primas
+- El sistema genera sugerencias de compra a partir de los umbrales de reposición y de las necesidades de producción planificada.
+- Administración puede registrar que una sugerencia/pedido de compra fue comprado. Este registro cambia el estado a «Comprado», pero no modifica el inventario.
+- Cuando el pedido llegue, administración debe registrar el estado «Llegó» e ingresar la recepción de materias primas.
+- La recepción registra proveedor, cantidades efectivamente recibidas, fecha de recepción, fecha de fabricación, vencimiento y demás datos operativos confirmados.
+- Solo al registrar la entrada/recepción efectiva se actualiza el inventario de materias primas.
+- El sistema conserva el historial de sugerencia, compra y recepción, con sus fechas y cantidades registradas.
 
 ## 8. Preparación y etiquetas
 Generar etiquetas al confirmar pedido, sin imprimir automáticamente. Debe haber dos flujos separados:
