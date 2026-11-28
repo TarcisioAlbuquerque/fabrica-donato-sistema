@@ -53,3 +53,5 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 
 | D-045 | Los pedidos se preparan únicamente cuando están completos | No se inicia preparación física parcial. Si falta algún producto/cantidad, se espera hasta disponer de todo el pedido; luego se prepara completo y la persona responsable lo marca «Listo» al finalizar. No se requiere registrar separaciones parciales. |
 | D-046 | La aplicación utiliza roles y permisos funcionales, no nombres personales | Los nombres mencionados durante el relevamiento solo identifican quién cumple una función actualmente. La lógica, interfaz y permisos del sistema deben referirse a funciones genéricas configurables. |
+
+| D-047 | El cambio a «Listo» se comunica mediante el estado visible en el panel | No hace falta generar una notificación adicional a Administración/Ventas cuando la persona responsable termina la preparación y marca el pedido «Listo». |
