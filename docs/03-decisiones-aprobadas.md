@@ -46,3 +46,5 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 | D-040 | La producción se cierra como una jornada completa | No finalizar sabores individualmente. Al cierre se registran resultados reales de todos los sabores y recién entonces se actualiza el inventario. |
 | D-041 | Incorporar especialidades multidisciplinarias al desarrollo | Procesos industriales, producción, inventario/abastecimiento, UX/UI, arquitectura/desarrollo, seguridad y QA. Son roles de revisión, no una afirmación de contratación de personas. |
 | D-042 | El diseño se acepta globalmente al finalizar el planeamiento | Continuar módulo por módulo sin exigir aprobación aislada de cada parámetro menor; conservar estados y decisiones. |
+
+| D-043 | Un pedido permanece «En preparación» hasta estar completo y físicamente armado | Si falta algún producto, incluso por estar pendiente de producción, no se marca «Listo». «Listo» solo indica que todos los productos y cantidades fueron preparados. |
