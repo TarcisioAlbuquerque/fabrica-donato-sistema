@@ -1,6 +1,6 @@
-# Sistema de gestión — Fábrica Donato
+# Sistema de gestión — Fábrica Donatto
 
-Repositorio privado y exclusivo del proyecto Fábrica Donato. No contiene ni debe incorporar materiales de AURA ni de otros proyectos.
+Repositorio privado y exclusivo del proyecto Fábrica Donatto. No contiene ni debe incorporar materiales de AURA ni de otros proyectos.
 
 ## Propósito
 Documentar y diseñar el sistema integral de gestión operativa de la fábrica antes de seleccionar tecnologías o comenzar la implementación.
@@ -26,4 +26,4 @@ Documentar y diseñar el sistema integral de gestión operativa de la fábrica a
 - No inventar datos, equivalencias, reglas operativas ni rendimientos.
 - No volver a pedir información ya proporcionada en el relevamiento.
 - No seleccionar tecnologías ni programar hasta completar y aprobar el diseño funcional correspondiente.
-- La documentación de este repositorio es exclusiva de Donato.
+- La documentación de este repositorio es exclusiva de Donatto.
