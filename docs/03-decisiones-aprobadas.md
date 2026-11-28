@@ -5,9 +5,9 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 | ID | Decisión aprobada | Alcance / aclaración |
 |---|---|---|
 | D-001 | Relevamiento inicial y Documento Funcional v1.0 aprobados | No reabrir ni volver a pedir datos ya relevados sin una razón concreta. |
-| D-002 | Repositorio exclusivo y privado para Donato | No mezclar AURA ni otros proyectos. |
+| D-002 | Repositorio exclusivo y privado para Donatto | No mezclar AURA ni otros proyectos. |
 | D-003 | Sistema y app cliente íntegramente en español | Aplica a toda la interfaz y mensajes. |
-| D-004 | Donato se presenta principalmente como fábrica de talitas | Grisines solo para distribuidores específicos autorizados. |
+| D-004 | Donatto se presenta principalmente como fábrica de talitas | Grisines solo para distribuidores específicos autorizados. |
 | D-005 | Catálogo general oculta grisines | Permiso individual; ocultamiento en toda la interfaz y bloqueo backend. |
 | D-006 | Talitas: cajas de 50 paquetes, excepto Mix de semillas con 60 | Se admiten cajas y unidades sueltas combinadas. |
 | D-007 | Grisines: cajas de 50 paquetes y pedidos surtidos/personalizados | Solo siete sabores y clientes autorizados. |
@@ -30,6 +30,6 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 | D-024 | WhatsApp con modalidad automática o revisión administrativa | Configurable globalmente o por tipo de notificación; registrar fallos y reintentos. |
 | D-025 | Generar etiquetas sin imprimir automáticamente | Xprinter para etiquetas de cajas; impresora convencional para etiquetas de paquetes. |
 | D-026 | Entregas completas o parciales | Mantener saldo pendiente cuando la entrega sea parcial. |
-| D-027 | Cliente indica fecha deseada, Donato confirma | No se considera fecha garantizada antes de confirmación. |
+| D-027 | Cliente indica fecha deseada, Donatto confirma | No se considera fecha garantizada antes de confirmación. |
 | D-028 | Panel administrativo en una pantalla por secciones | Pedidos, entregas/retiros, producción, inventario, notificaciones e incidencias. |
 | D-029 | Roles funcionales con permisos configurables | No vincular lógica a nombres personales. |
