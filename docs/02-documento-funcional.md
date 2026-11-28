@@ -186,6 +186,9 @@ Para materias primas, diferenciar consumo teórico de receta, consumo ajustado e
 - Cuando todos los productos y cantidades están disponibles, la persona responsable prepara el pedido completo.
 - Solo al terminar el armado completo se marca «Listo».
 - Al marcar el pedido «Listo», el cambio de estado queda visible en el panel administrativo. No se requiere una notificación adicional a Administración/Ventas.
+- El pedido permanece en la sección «Listos» mientras siga físicamente en fábrica, aunque esté preparado.
+- «Listo» no equivale a «Entregado»: cuando Lucas retira el pedido para reparto o cuando el cliente lo retira en fábrica, se registra la salida física y el pedido pasa al estado de entrega/retiro correspondiente.
+- La salida física descuenta del stock los paquetes entregados y libera la reserva correspondiente. Si la entrega es parcial, se descuenta y libera únicamente la parte efectivamente entregada, conservando el saldo pendiente.
 - Tener stock disponible no significa que el pedido ya esté preparado; «Listo» confirma que el armado terminó.
 - No registrar separaciones parciales ni crear un flujo adicional para ellas.
 
