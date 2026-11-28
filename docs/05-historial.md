@@ -1,7 +1,7 @@
 # 05 — Historial de cambios
 
 ## 2026-11-28 — Inicio de documentación en GitHub
-- Se verificó el repositorio privado `TarcisioAlbuquerque/fabria-donato-sistema`.
+- Se verificó el repositorio privado `TarcisioAlbuquerque/fabrica-donato-sistema`.
 - Se creó la estructura inicial de documentación del proyecto.
 - Se consolidaron el contexto, el relevamiento operativo, el Documento Funcional v1.0, las decisiones aprobadas y los pendientes conocidos.
 - Se registró expresamente que el repositorio es exclusivo de Donatto y no debe mezclarse con AURA ni otros proyectos.
@@ -22,3 +22,16 @@
 - Se reemplazó el criterio inicial de mínimo uniforme de 1 kg (D-030) por umbrales diferenciados (D-031): condimentos/secundarios entre 1 y 1,5 kg como mínimo orientativo individual; ingredientes principales con cobertura para 3 a 4 producciones completas según recetas y planificación.
 - Se aprobó el seguimiento de sugerencias de compra: administración registra «Comprado» al efectuar la compra y «Llegó» cuando arriba.
 - Se aclaró que solo la entrada efectiva de recepción, con cantidades y datos correspondientes, actualiza el inventario. Los estados «Comprado» y «Llegó» no modifican por sí solos el stock.
+
+## 2026-11-28 — Consolidación de decisiones de inventario y producción
+- Se corrigió el criterio de cajas de grisines: 55 paquetes por caja, excepto Mix de semillas con 60. Se conserva como configuración administrativa por producto/sabor; sustituye el dato anterior de 50 paquetes.
+- Se aclaró que los mínimos de materias primas y productos terminados, márgenes de seguridad, niveles de alerta y anticipación de reposición son configurables por administración. Las referencias operativas como 1–1,5 kg o cobertura de 3–4 producciones son ejemplos, no reglas fijas.
+- Se aprobó consolidar sugerencias de compra considerando consumo de producción planificada y stock mínimo/reserva objetivo, sin duplicar necesidades ni descontar automáticamente el inventario.
+- Se definió el inventario de producto terminado por paquete individual, mostrando cajas cerradas, paquetes sueltos y total de paquetes. La cantidad por caja es configurable por producto/sabor. Valores operativos actuales: talitas 50 (Mix 60); grisines 55 (Mix 60).
+- Se aprobó que los productos terminados dañados se descarten directamente, sin aprovechamiento ni reincorporación a producción.
+- Se incorporó el conteo físico con cajas cerradas, paquetes sueltos, total calculado, comparación, motivo de diferencias, responsable, fecha/hora y autorización administrativa según permisos. Deben considerarse movimientos durante el conteo.
+- Se definió un panel de producción simple que muestre producción de hoy y sugerencias para mañana, sin planificador avanzado de varias jornadas.
+- Se establecieron prioridades de sugerencia: faltantes de pedidos confirmados; reposición de productos por debajo de mínimos configurados; otras necesidades administrativas.
+- Se confirmó que la producción diaria se cierra como una jornada completa: no se finalizan sabores individualmente. Al cierre se registran los resultados reales de todos los sabores y recién entonces se actualiza el inventario.
+- Se incorporó la revisión multidisciplinaria del desarrollo: procesos industriales, producción, inventario/abastecimiento, UX/UI, arquitectura/desarrollo, seguridad y QA.
+- Se aclaró que el diseño se evaluará y aceptará como un sistema completo al finalizar el planeamiento, sin exigir aprobación aislada de cada parámetro menor.
