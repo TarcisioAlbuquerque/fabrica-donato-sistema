@@ -61,3 +61,10 @@
 - La salida se registra cuando Lucas retira el pedido para reparto o cuando el cliente lo retira en fábrica.
 - Se aclaró que «Listo» no significa «Entregado». Al registrar la salida física se descuenta el stock y se libera la reserva por la cantidad efectivamente entregada; si la entrega es parcial, el saldo pendiente permanece registrado.
 - Se incorporó la decisión D-048 al registro de decisiones y se actualizó el flujo funcional de preparación, entrega y retiro.
+
+## 2026-11-28 — Selección de pedidos listos y generación de ruta
+- Se confirmó que Lucas revisa la sección «Pedidos listos» y selecciona cuáles llevará para entregar.
+- Al confirmar la selección, el sistema genera una ruta con las direcciones de los pedidos seleccionados y permite abrirla en Google Maps.
+- Los pedidos que no sean seleccionados permanecen en «Listos».
+- Se aclaró que confirmar la selección/ruta no registra por sí solo la entrega al cliente; la salida física y cada entrega se registran en sus respectivos momentos.
+- Se incorporó la decisión D-049 al registro de decisiones y se actualizó el flujo funcional de distribución.
