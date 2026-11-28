@@ -7,6 +7,7 @@ Este documento evita convertir hipótesis en requisitos. Los temas listados no e
 - Confirmar cantidad exacta de malta por balde (dato informado: aproximadamente 15 kg).
 - Definir presentaciones exactas de los demás condimentos e ingredientes variables.
 - Definir unidades de compra y cantidades exactas de todas las materias primas.
+- Definir cómo expresar y verificar el umbral de 1 kg en materias primas cuya recepción o conteo se realiza en litros, bidones u otras presentaciones, sin asumir equivalencias.
 - Definir cómo registrar mermas, vencidos y descartes.
 - Definir el alcance del historial de lotes y vencimientos para materias primas y productos terminados.
 
