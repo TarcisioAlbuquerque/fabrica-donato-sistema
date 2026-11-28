@@ -31,7 +31,7 @@ Guardar nombre y apellido, nombre del comercio si corresponde, teléfono verific
 - Permitir revisar, modificar, agregar o eliminar productos antes de enviar.
 - Mix de semillas: 60 paquetes por caja; resto de talitas: 50.
 - Elegir entrega o retiro en fábrica.
-- Indicar dirección y fecha deseada. La fecha queda sujeta a confirmación de Donato.
+- Indicar dirección y fecha deseada. La fecha queda sujeta a confirmación de Donatto.
 - Pantalla final con resumen de productos, modalidad, dirección y fecha deseada antes de enviar.
 
 ### Envío e historial
