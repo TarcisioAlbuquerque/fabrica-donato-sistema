@@ -24,7 +24,7 @@ Este documento evita convertir hipótesis en requisitos. Los temas listados no e
 ## Aplicación cliente y comunicaciones
 - Elegir canal de OTP: SMS o WhatsApp, tras comparar integraciones y costos.
 - Definir proveedor e integración de WhatsApp y comportamiento técnico de los reintentos.
-- Definir textos definitivos de notificaciones.
+- Definir textos definitivos de notificaciones. La notificación interna adicional al marcar un pedido «Listo» no se requiere; alcanza con actualizar y mostrar el estado en el panel.
 
 ## Equipos e impresión
 - Verificar modelo exacto de Xprinter.
