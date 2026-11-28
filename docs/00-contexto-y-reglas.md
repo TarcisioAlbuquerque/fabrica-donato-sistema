@@ -1,9 +1,9 @@
 # 00 — Contexto y reglas generales
 
 ## Identidad y alcance
-Proyecto: sistema interno de gestión operativa de Fábrica Donato.
+Proyecto: sistema interno de gestión operativa de Fábrica Donatto.
 
-Este repositorio es privado y exclusivo de Fábrica Donato. No debe mezclarse con AURA, con el repositorio de metodología web ni con otros proyectos.
+Este repositorio es privado y exclusivo de Fábrica Donatto. No debe mezclarse con AURA, con el repositorio de metodología web ni con otros proyectos.
 
 El objetivo es diseñar un sistema que refleje los procesos reales de la fábrica y conecte pedidos, planificación de producción, inventarios, preparación y distribución.
 
