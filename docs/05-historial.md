@@ -68,3 +68,9 @@
 - Los pedidos que no sean seleccionados permanecen en «Listos».
 - Se aclaró que confirmar la selección/ruta no registra por sí solo la entrega al cliente; la salida física y cada entrega se registran en sus respectivos momentos.
 - Se incorporó la decisión D-049 al registro de decisiones y se actualizó el flujo funcional de distribución.
+
+## 2026-11-28 — Orden automático sugerido y orden manual de rutas
+- Se confirmó que el sistema debe ofrecer ambos modos para ordenar las paradas de reparto.
+- Como opción inicial, el sistema sugiere un orden conveniente que procure reducir la distancia recorrida y evitar vueltas o retrocesos innecesarios.
+- Lucas puede aceptar la propuesta o modificar manualmente el orden de las paradas antes de abrir la ruta en Google Maps.
+- Se incorporó la decisión D-050 al registro de decisiones y se actualizó el flujo funcional de distribución.
