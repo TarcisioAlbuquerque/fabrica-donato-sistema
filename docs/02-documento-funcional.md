@@ -182,10 +182,11 @@ Para materias primas, diferenciar consumo teórico de receta, consumo ajustado e
 ### Preparación de pedidos
 - El panel administrativo tendrá una sección de pedidos para preparar.
 - La persona responsable revisa cada pedido y prepara los productos y cantidades indicados.
-- Si falta algún producto o todavía no está disponible porque está pendiente de producción, el pedido permanece en estado «En preparación».
-- El pedido solo puede pasar a «Listo» cuando todos sus productos y cantidades estén disponibles y hayan sido físicamente preparados.
+- No se inicia el armado físico parcial. Si falta algún producto o cantidad, incluso si está pendiente de producción del mismo día, se espera hasta que el pedido pueda completarse íntegramente.
+- Cuando todos los productos y cantidades están disponibles, la persona responsable prepara el pedido completo.
+- Solo al terminar el armado completo se marca «Listo».
 - Tener stock disponible no significa que el pedido ya esté preparado; «Listo» confirma que el armado terminó.
-- No marcar como listo un pedido incompleto.
+- No registrar separaciones parciales ni crear un flujo adicional para ellas.
 
 ### Etiquetas
 Hay dos procesos distintos de identificación y etiquetado:
