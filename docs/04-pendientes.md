@@ -19,6 +19,7 @@ Este documento evita convertir hipótesis en requisitos. Los temas listados no e
 
 ## Pedidos y preparación
 - Preparación parcial descartada: se espera hasta disponer del pedido completo, se prepara todo junto y se marca «Listo» al finalizar. Esta decisión ya está confirmada.
+- Flujo posterior a «Listo» confirmado: el pedido permanece en la sección «Listos» hasta que Lucas lo retire para reparto o el cliente lo retire en fábrica. La salida física se registra en ese momento; no confundir «Listo» con «Entregado».
 - Definir detalles de urgencias y el flujo exacto de registro, manteniendo la decisión confirmada de que deben registrarse en el sistema.
 
 ## Aplicación cliente y comunicaciones
