@@ -55,3 +55,9 @@
 ## 2026-11-28 — Aviso de pedido listo
 - Se confirmó que, al terminar la preparación, alcanza con cambiar el estado del pedido a «Listo» y mostrarlo actualizado en el panel administrativo.
 - No se incorpora una notificación adicional a Administración/Ventas para este cambio.
+
+## 2026-11-28 — Permanencia de pedidos listos hasta su salida física
+- Se confirmó que un pedido marcado «Listo» permanece en la sección «Listos» mientras continúe físicamente en fábrica.
+- La salida se registra cuando Lucas retira el pedido para reparto o cuando el cliente lo retira en fábrica.
+- Se aclaró que «Listo» no significa «Entregado». Al registrar la salida física se descuenta el stock y se libera la reserva por la cantidad efectivamente entregada; si la entrega es parcial, el saldo pendiente permanece registrado.
+- Se incorporó la decisión D-048 al registro de decisiones y se actualizó el flujo funcional de preparación, entrega y retiro.
