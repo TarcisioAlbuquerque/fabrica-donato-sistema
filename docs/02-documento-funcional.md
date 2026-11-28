@@ -114,6 +114,7 @@ Al final de la jornada se registra conteo real por sabor en cajas completas y un
 - Queso rallado: estimación promedio de 900 g por carro, variable; 2 recetas por carro.
 - El consumo estimado no descuenta automáticamente el inventario de materias primas en esta etapa. Puede compararse con el último conteo físico para señalar faltantes posibles.
 - La sugerencia de compra contempla dos motivos: cubrir producción planificada y reponer inventario/reserva.
+- Cada materia prima tiene un mínimo de 1 kg. Al llegar a 1 kg o menos, el sistema alerta individualmente y sugiere reponer ese ingrediente.
 - El sistema sugiere; administración decide qué y cuánto comprar. No genera órdenes automáticas a proveedores ni modifica inventario por sugerir una compra.
 
 ## 7. Recepción de materias primas
