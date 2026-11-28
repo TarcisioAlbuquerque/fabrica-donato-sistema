@@ -203,7 +203,9 @@ Las etiquetas individuales de paquetes se imprimen por separado en hojas normale
 ## 9. Distribución y retiro
 - Lucas consulta desde una vista/sección «Pedidos listos» los pedidos que ya están preparados y continúan en fábrica.
 - Selecciona de esa lista los pedidos que llevará para entregar. Los pedidos no seleccionados permanecen en «Listos» sin cambios.
-- Al confirmar la selección, el sistema arma una ruta de entrega con las direcciones de los pedidos seleccionados y permite abrirla en Google Maps para realizar el recorrido.
+- Al confirmar la selección, el sistema propone automáticamente un orden conveniente de las paradas, procurando un recorrido corto y evitando vueltas o retrocesos innecesarios. La propuesta es orientativa y debe considerar las direcciones seleccionadas.
+- Lucas también puede ordenar manualmente las paradas y modificar el orden sugerido antes de iniciar el recorrido.
+- Una vez definido el orden, el sistema permite abrir la ruta en Google Maps para realizar el recorrido.
 - La selección y confirmación de pedidos para una ruta no significa que ya fueron entregados a los clientes. Debe registrarse la salida física de los pedidos cuando Lucas los retira para reparto.
 - La vista móvil debe permitir consultar destinatario, dirección y datos necesarios del pedido, y registrar cada entrega con fecha/hora e incidencias.
 - Admitir entrega completa y parcial; mantener saldo pendiente. Para retiro en fábrica, registrar la salida cuando el cliente efectivamente retira el pedido.
