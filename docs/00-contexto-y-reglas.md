@@ -14,12 +14,24 @@ Toda la interfaz, documentación funcional destinada al sistema, mensajes y apli
 - El relevamiento inicial y el Documento Funcional v1.0 fueron aprobados.
 - El diseño funcional se realiza antes de elegir tecnologías o programar.
 - Se avanza módulo por módulo.
-- Una decisión solo pasa a aprobada cuando el usuario la confirma.
+- El usuario quiere evaluar y aceptar el sistema como un conjunto completo al finalizar el planeamiento; no es necesario solicitar aprobación aislada para cada parámetro menor.
 - Distinguir explícitamente: aprobado, pendiente, propuesta y supuesto descartado.
 - No volver a solicitar datos ya proporcionados.
 - No inventar información ni imponer procesos que no existan en la fábrica.
-- Registrar en GitHub las decisiones aprobadas y verificar cada escritura.
+- Registrar progresivamente en GitHub las decisiones y correcciones confirmadas; verificar cada escritura.
 - Si una decisión cambia, conservar trazabilidad: registrar la versión anterior, la nueva y el motivo.
+
+## Equipo de especialidades para el desarrollo
+El análisis, diseño, implementación y revisión deben incorporar perspectivas especializadas según corresponda:
+- Procesos industriales y operación real de fábrica.
+- Producción y planificación.
+- Inventario, abastecimiento y trazabilidad.
+- UX/UI para uso sencillo en celular y computadora.
+- Arquitectura y desarrollo de software.
+- Seguridad, control de acceso y protección de datos.
+- Calidad, pruebas funcionales y detección de inconsistencias.
+
+Estos son roles de especialidad dentro del proceso de trabajo; no implican que haya profesionales humanos contratados. Cada módulo debe revisarse desde las especialidades pertinentes.
 
 ## Reglas de integridad
 1. Las estimaciones nunca se presentan como cantidades físicas reales.
@@ -27,13 +39,14 @@ Toda la interfaz, documentación funcional destinada al sistema, mensajes y apli
 3. Las reservas no se confunden con una salida física de inventario.
 4. El stock físico solo cambia por movimientos reales registrados.
 5. No convertir unidades sin equivalencias confirmadas.
-6. No crear módulos financieros: precios, cobros, pagos, deudas y ganancias quedan fuera del alcance.
-7. Los grisines no son parte del catálogo general; solo se ofrecen a clientes individualmente autorizados.
-8. No realizar acciones automáticas que fueron reservadas a la decisión de administración.
+6. Los mínimos, márgenes de seguridad y criterios de alerta/reposición son configurables por administración; los ejemplos operativos no son reglas fijas.
+7. No crear módulos financieros: precios, cobros, pagos, deudas y ganancias quedan fuera del alcance.
+8. Los grisines no son parte del catálogo general; solo se ofrecen a clientes individualmente autorizados.
+9. No realizar acciones automáticas que fueron reservadas a la decisión de administración.
 
 ## Estado general
 - Relevamiento inicial: aprobado.
 - Documento Funcional v1.0: aprobado.
-- Diseño detallado: en progreso.
+- Diseño detallado: en progreso; la aceptación global del diseño completo queda pendiente.
 - Selección tecnológica: pendiente; todavía no corresponde.
 - Implementación: pendiente.
