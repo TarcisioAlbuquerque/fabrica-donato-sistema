@@ -51,3 +51,7 @@
 - Se confirmó que no se preparan pedidos parcialmente. Si falta un producto o cantidad, se espera hasta disponer del pedido completo, incluso cuando se espera producción del mismo día.
 - Una vez completo, la persona responsable prepara el pedido entero y lo marca «Listo» al terminar. No se incorpora registro de separaciones parciales.
 - Se aclaró que los nombres personales mencionados durante el relevamiento solo sirven para identificar las funciones actuales; la aplicación utilizará roles/permisos funcionales genéricos, no nombres personales como parte de la lógica.
+
+## 2026-11-28 — Aviso de pedido listo
+- Se confirmó que, al terminar la preparación, alcanza con cambiar el estado del pedido a «Listo» y mostrarlo actualizado en el panel administrativo.
+- No se incorpora una notificación adicional a Administración/Ventas para este cambio.
