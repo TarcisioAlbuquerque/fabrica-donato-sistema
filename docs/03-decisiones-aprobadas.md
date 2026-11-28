@@ -33,3 +33,5 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 | D-027 | Cliente indica fecha deseada, Donatto confirma | No se considera fecha garantizada antes de confirmación. |
 | D-028 | Panel administrativo en una pantalla por secciones | Pedidos, entregas/retiros, producción, inventario, notificaciones e incidencias. |
 | D-029 | Roles funcionales con permisos configurables | No vincular lógica a nombres personales. |
+
+| D-030 | Stock mínimo de cada materia prima: 1 kg | Al llegar a 1 kg o menos, emitir alerta individual y sugerir compra del ingrediente. No asumir conversiones entre unidades de consumo y compra. |
