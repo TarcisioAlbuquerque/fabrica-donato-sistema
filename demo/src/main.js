@@ -12,7 +12,7 @@ const state = {
     {id:'DN-1047',client:'María López',kind:'Retiro',address:'Retira en fábrica',date:'Hoy',status:'Listo',items:'Original × 1 caja · Chía × 20 paquetes',units:70},
     {id:'DN-1046',client:'Distribuidora Norte',kind:'Entrega',address:'Av. 7 2230, La Plata',date:'Mañana',status:'Confirmado',items:'Mix de semillas × 3 cajas',units:180}
   ],
-  cart:{},delivery:'Entrega',customer:'Comercial San Martín',selected:new Set(['DN-1047','DN-1048']),routeOrder:['DN-1048','DN-1047']
+  cart:{},delivery:'Entrega',customer:'Comercial San Martín',selected:new Set(['DN-1047']),routeOrder:['DN-1048','DN-1047']
 };
 const $ = (s)=>document.querySelector(s);
 const fmt = n=>new Intl.NumberFormat('es-AR').format(n);
@@ -122,7 +122,7 @@ function bind(){
 function action(a){
  if(a==='send-order'){const id='DN-'+(1049+state.orders.length);const lines=Object.entries(state.cart).filter(([,v])=>v.boxes||v.loose).map(([n,v])=>n+' × '+v.boxes+' cajas + '+v.loose+' sueltos');if(!lines.length){toast('Agregá al menos un producto.');return;}state.orders.unshift({id,client:state.customer,kind:state.delivery,address:state.delivery==='Retiro'?'Retira en fábrica':'Dirección de muestra, La Plata',date:'A confirmar',status:'Recibido',items:lines.join(' · '),units:lines.length*50});state.cart={};toast('Pedido '+id+' enviado. Sin pagos ni importes.');navigate('orders');}
  if(a==='build-route'){const ids=[...state.selected];state.routeOrder=ids;toast(ids.length+' pedidos incluidos en la ruta.');render();}
- if(a==='maps'){const stops=state.orders.filter(o=>state.selected.has(o.id));if(!stops.length){toast('Seleccioná pedidos listos.');return;}const dest=encodeURIComponent(stops.map(o=>o.address).join(' to '));window.open('https://www.google.com/maps/dir/'+dest,'_blank','noopener');}
+ if(a==='maps'){const stops=state.orders.filter(o=>state.selected.has(o.id));if(!stops.length){toast('Seleccioná pedidos listos.');return;}const origin=encodeURIComponent('Fábrica Donatto, La Plata, Buenos Aires');const waypoints=stops.map(o=>encodeURIComponent(o.address));window.open('https://www.google.com/maps/dir/'+[origin,...waypoints].join('/'),'_blank','noopener');}
  if(a==='close-production')toast('Demo: cierre de jornada disponible para mostrar. No se modificó el stock.');
  if(a==='accept-plan')toast('Sugerencia aceptada en esta simulación.');
  if(a==='plan')toast('Demo: planificación editable próximamente en el recorrido.');
