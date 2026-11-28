@@ -35,3 +35,9 @@
 - Se confirmó que la producción diaria se cierra como una jornada completa: no se finalizan sabores individualmente. Al cierre se registran los resultados reales de todos los sabores y recién entonces se actualiza el inventario.
 - Se incorporó la revisión multidisciplinaria del desarrollo: procesos industriales, producción, inventario/abastecimiento, UX/UI, arquitectura/desarrollo, seguridad y QA.
 - Se aclaró que el diseño se evaluará y aceptará como un sistema completo al finalizar el planeamiento, sin exigir aprobación aislada de cada parámetro menor.
+
+## 2026-11-28 — Flujo de preparación de pedidos
+- Se aclaró que el panel tendrá una sección para que la persona responsable revise y prepare los pedidos.
+- Si falta algún producto o todavía no está disponible porque está pendiente de producción, el pedido permanece «En preparación».
+- «Listo» se asigna únicamente cuando todos los productos y cantidades están disponibles y físicamente preparados. Tener stock disponible no equivale a pedido preparado.
+- Se actualizó el pendiente para no asumir si se adelanta el armado físico parcial mientras se espera un producto faltante.
