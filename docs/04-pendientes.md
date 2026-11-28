@@ -21,6 +21,7 @@ Este documento evita convertir hipótesis en requisitos. Los temas listados no e
 - Preparación parcial descartada: se espera hasta disponer del pedido completo, se prepara todo junto y se marca «Listo» al finalizar. Esta decisión ya está confirmada.
 - Flujo posterior a «Listo» confirmado: el pedido permanece en la sección «Listos» hasta que Lucas lo retire para reparto o el cliente lo retire en fábrica. La salida física se registra en ese momento; no confundir «Listo» con «Entregado».
 - Selección de pedidos para rutas confirmada: Lucas selecciona desde «Pedidos listos» los pedidos que llevará, confirma y el sistema genera una ruta abrible en Google Maps. Los pedidos no seleccionados siguen en «Listos».
+- Orden de ruta confirmado: el sistema propone automáticamente un recorrido corto y evita vueltas innecesarias; Lucas también puede ordenar manualmente las paradas antes de abrir la ruta en Google Maps.
 - Definir detalles de urgencias y el flujo exacto de registro, manteniendo la decisión confirmada de que deben registrarse en el sistema.
 
 ## Aplicación cliente y comunicaciones
