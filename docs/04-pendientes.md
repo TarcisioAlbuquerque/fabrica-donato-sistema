@@ -30,7 +30,7 @@ Este documento evita convertir hipótesis en requisitos. Los temas listados no e
 - Verificar modelo exacto de Xprinter.
 - Confirmar tamaño de etiqueta adhesiva.
 - Definir conexión y servicio local de impresión.
-- Definir plantilla de etiqueta de cajas/pedidos y plantilla de etiquetas individuales.
+- Definir la plantilla de las etiquetas de pedidos surtidos para Xprinter y la de etiquetas individuales de paquetes para impresora convencional. La identificación de cajas por sabor durante producción/almacenamiento es manual e independiente del sistema, por lo que queda fuera del desarrollo de plantillas de la aplicación.
 
 ## Inventario y operación
 - Realizar relevamiento de stock físico inicial de productos terminados y materias primas.
