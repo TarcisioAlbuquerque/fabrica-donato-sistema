@@ -201,7 +201,12 @@ Hay dos procesos distintos de identificación y etiquetado:
 Las etiquetas individuales de paquetes se imprimen por separado en hojas normales mediante una impresora convencional; no deben confundirse con las etiquetas adhesivas Xprinter.
 
 ## 9. Distribución y retiro
-La vista móvil futura debe permitir consultar pedidos listos, destinatario, dirección, fecha y registrar entrega con fecha/hora e incidencias. Admitir entrega completa y parcial; mantener saldo pendiente. Para retiro, registrar que fue entregado/retirado.
+- Lucas consulta desde una vista/sección «Pedidos listos» los pedidos que ya están preparados y continúan en fábrica.
+- Selecciona de esa lista los pedidos que llevará para entregar. Los pedidos no seleccionados permanecen en «Listos» sin cambios.
+- Al confirmar la selección, el sistema arma una ruta de entrega con las direcciones de los pedidos seleccionados y permite abrirla en Google Maps para realizar el recorrido.
+- La selección y confirmación de pedidos para una ruta no significa que ya fueron entregados a los clientes. Debe registrarse la salida física de los pedidos cuando Lucas los retira para reparto.
+- La vista móvil debe permitir consultar destinatario, dirección y datos necesarios del pedido, y registrar cada entrega con fecha/hora e incidencias.
+- Admitir entrega completa y parcial; mantener saldo pendiente. Para retiro en fábrica, registrar la salida cuando el cliente efectivamente retira el pedido.
 
 ## 10. Administración y configuración
 - Administración configura mínimos, márgenes, alertas y criterios de reposición de materias primas y productos terminados.
