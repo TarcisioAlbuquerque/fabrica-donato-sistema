@@ -185,6 +185,7 @@ Para materias primas, diferenciar consumo teórico de receta, consumo ajustado e
 - No se inicia el armado físico parcial. Si falta algún producto o cantidad, incluso si está pendiente de producción del mismo día, se espera hasta que el pedido pueda completarse íntegramente.
 - Cuando todos los productos y cantidades están disponibles, la persona responsable prepara el pedido completo.
 - Solo al terminar el armado completo se marca «Listo».
+- Al marcar el pedido «Listo», el cambio de estado queda visible en el panel administrativo. No se requiere una notificación adicional a Administración/Ventas.
 - Tener stock disponible no significa que el pedido ya esté preparado; «Listo» confirma que el armado terminó.
 - No registrar separaciones parciales ni crear un flujo adicional para ellas.
 
