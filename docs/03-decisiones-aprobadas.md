@@ -34,4 +34,7 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 | D-028 | Panel administrativo en una pantalla por secciones | Pedidos, entregas/retiros, producción, inventario, notificaciones e incidencias. |
 | D-029 | Roles funcionales con permisos configurables | No vincular lógica a nombres personales. |
 
-| D-030 | Stock mínimo de cada materia prima: 1 kg | Al llegar a 1 kg o menos, emitir alerta individual y sugerir compra del ingrediente. No asumir conversiones entre unidades de consumo y compra. |
+| D-030 | Criterio inicial de mínimo general de 1 kg por materia prima | **Reemplazada por D-031** tras precisar que los mínimos dependen del tipo de ingrediente. Se conserva como antecedente, no como regla vigente. |
+
+| D-031 | Umbrales de reposición diferenciados por tipo de materia prima | Condimentos/secundarios: mínimo orientativo de 1 a 1,5 kg, configurable por ingrediente. Principales (harina, aceite, levadura, entre otros): cobertura de 3 a 4 producciones completas según recetas y planificación. Alertar con anticipación para permitir la compra. |
+| D-032 | Seguimiento de sugerencias, compras y recepciones | Administración registra «Comprado» cuando efectúa la compra y «Llegó» cuando arriba. La entrada efectiva de recepción registra cantidades y datos de lote/fechas y actualiza inventario; marcar comprado o llegado por sí solo no aumenta stock. |
