@@ -48,3 +48,5 @@ Este registro reúne decisiones confirmadas. Los cambios futuros deben agregarse
 | D-042 | El diseño se acepta globalmente al finalizar el planeamiento | Continuar módulo por módulo sin exigir aprobación aislada de cada parámetro menor; conservar estados y decisiones. |
 
 | D-043 | Un pedido permanece «En preparación» hasta estar completo y físicamente armado | Si falta algún producto, incluso por estar pendiente de producción, no se marca «Listo». «Listo» solo indica que todos los productos y cantidades fueron preparados. |
+
+| D-044 | La identificación de cajas por sabor durante producción/almacenamiento sigue siendo manual e independiente del sistema | No generar estas etiquetas desde la aplicación. Se mantiene separado el flujo de etiquetas de pedidos surtidos, que sí se generan desde el sistema y se imprimen manualmente con Xprinter. Las etiquetas individuales de paquetes usan impresora convencional. |
