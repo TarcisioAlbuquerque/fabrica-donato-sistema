@@ -188,9 +188,12 @@ Para materias primas, diferenciar consumo teórico de receta, consumo ajustado e
 - No marcar como listo un pedido incompleto.
 
 ### Etiquetas
-Generar etiquetas al confirmar pedido, sin imprimir automáticamente. Debe haber dos flujos separados:
-- Etiquetas adhesivas de cajas/pedidos por Xprinter, con revisión y acción manual de impresión.
-- Etiquetas individuales de paquetes por impresora convencional.
+Hay dos procesos distintos de identificación y etiquetado:
+
+1. **Identificación de cajas por sabor durante la producción y el almacenamiento:** continúa siendo un procedimiento manual e independiente del sistema. No se genera ni se administra desde la aplicación. Se utiliza para identificar el contenido/sabor de cada caja y dejar espacio para escribir el nombre del cliente cuando corresponda.
+2. **Etiquetas de pedidos surtidos:** el sistema genera las etiquetas correspondientes al confirmar el pedido. La impresión no es automática: la persona responsable revisa el pedido y pulsa manualmente «Imprimir» desde la computadora conectada a la Xprinter. Estas etiquetas identifican el pedido y su contenido para facilitar la preparación.
+
+Las etiquetas individuales de paquetes se imprimen por separado en hojas normales mediante una impresora convencional; no deben confundirse con las etiquetas adhesivas Xprinter.
 
 ## 9. Distribución y retiro
 La vista móvil futura debe permitir consultar pedidos listos, destinatario, dirección, fecha y registrar entrega con fecha/hora e incidencias. Admitir entrega completa y parcial; mantener saldo pendiente. Para retiro, registrar que fue entregado/retirado.
