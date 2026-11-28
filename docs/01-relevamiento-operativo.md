@@ -5,7 +5,7 @@ Este documento consolida los datos operativos confirmados. No sustituye las rece
 ## Productos
 
 ### Talitas
-La actividad principal de Donato es la fabricación de talitas.
+La actividad principal de Donatto es la fabricación de talitas.
 
 Sabores:
 1. Queso
@@ -32,7 +32,7 @@ Venta:
 - Mix de semillas: 60 paquetes por caja.
 
 ### Grisines
-Los grisines se elaboran únicamente para distribuidores específicos autorizados. No deben presentarse como oferta general de Donato ni aparecer en el catálogo público general.
+Los grisines se elaboran únicamente para distribuidores específicos autorizados. No deben presentarse como oferta general de Donatto ni aparecer en el catálogo público general.
 
 Sabores habilitados para esta línea:
 - Queso
@@ -139,4 +139,4 @@ Mermas, vencidos y descartes: definición pendiente.
 - En el futuro se contempla una vista móvil de reparto con pedidos listos, destinatario, dirección, registro de entrega, fecha/hora e incidencias.
 - Se admite entrega completa o parcial. En una entrega parcial se conserva el saldo pendiente.
 - Para retiro en fábrica, registrar entrega/retiro y el evento.
-- Los clientes indican fecha deseada; Donato confirma. La fecha no es garantizada hasta ser confirmada.
+- Los clientes indican fecha deseada; Donatto confirma. La fecha no es garantizada hasta ser confirmada.
