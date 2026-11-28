@@ -18,7 +18,7 @@ Este documento evita convertir hipótesis en requisitos. Los temas listados no e
 - Definir datos de vida útil y vencimiento de productos terminados con información real.
 
 ## Pedidos y preparación
-- Definir si se permitirá preparar parcialmente un pedido cuando falten algunos productos. No asumir una respuesta.
+- El pedido permanece «En preparación» mientras falte algún producto; solo pasa a «Listo» cuando está completo y físicamente preparado. No se definió todavía si se permite adelantar el armado físico de los productos disponibles mientras se espera el faltante; no asumir ese procedimiento.
 - Definir detalles de urgencias y el flujo exacto de registro, manteniendo la decisión confirmada de que deben registrarse en el sistema.
 
 ## Aplicación cliente y comunicaciones
