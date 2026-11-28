@@ -178,6 +178,16 @@ Para materias primas, diferenciar consumo teórico de receta, consumo ajustado e
 - El consumo real registrado no modifica automáticamente las recetas originales. Las recetas solo cambian mediante modificación administrativa.
 
 ## 8. Preparación y etiquetas
+
+### Preparación de pedidos
+- El panel administrativo tendrá una sección de pedidos para preparar.
+- La persona responsable revisa cada pedido y prepara los productos y cantidades indicados.
+- Si falta algún producto o todavía no está disponible porque está pendiente de producción, el pedido permanece en estado «En preparación».
+- El pedido solo puede pasar a «Listo» cuando todos sus productos y cantidades estén disponibles y hayan sido físicamente preparados.
+- Tener stock disponible no significa que el pedido ya esté preparado; «Listo» confirma que el armado terminó.
+- No marcar como listo un pedido incompleto.
+
+### Etiquetas
 Generar etiquetas al confirmar pedido, sin imprimir automáticamente. Debe haber dos flujos separados:
 - Etiquetas adhesivas de cajas/pedidos por Xprinter, con revisión y acción manual de impresión.
 - Etiquetas individuales de paquetes por impresora convencional.
