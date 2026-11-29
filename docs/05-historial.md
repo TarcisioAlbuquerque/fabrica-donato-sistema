@@ -89,3 +89,14 @@
 - Se aprobó separar los estados internos detallados de los estados sencillos comunicados al cliente. La correspondencia exacta queda pendiente de diseño. Se incorporó D-055.
 - Se aprobó registrar automáticamente fecha, hora y usuario responsable en las acciones operativas relevantes. Se incorporó D-056.
 - Se actualizaron el Documento Funcional y los pendientes para reflejar estas reglas y retirar como pendientes los asuntos ya resueltos.
+
+
+## 2026-11-29 — Integración y depuración documental
+- Se integró el material complementario recibido en ZIP, sin reemplazar el registro vigente de decisiones D-001 a D-056.
+- Se consolidó el registro único de decisiones con estados Vigente, Reemplazada y Fusionada; D-029 queda fusionada en D-046, D-030 reemplazada por D-031 y D-043 reemplazada por D-045.
+- Se conservaron D-052 a D-056 y se retiraron de propuestas los asuntos ya resueltos: P-01 por D-052, P-02 por D-053 y cancelaciones por D-054.
+- Se depuraron los pendientes para retirar duplicaciones de decisiones aprobadas y priorizar asuntos realmente abiertos.
+- Se incorporaron glosario, propuesta de estados del pedido, contexto para IA y requisitos no funcionales.
+- Se actualizaron las referencias entre documentos y se reemplazaron nombres personales por roles en la documentación funcional donde correspondía.
+- La propuesta de estados permanece pendiente de validación; no se registra como decisión aprobada.
+- No se creó el tag de Git `funcional-v1.0`: la integración disponible permite gestionar archivos y referencias de ramas, pero no ofrece una acción de creación de tags.
