@@ -74,3 +74,9 @@
 - Como opción inicial, el sistema sugiere un orden conveniente que procure reducir la distancia recorrida y evitar vueltas o retrocesos innecesarios.
 - Lucas puede aceptar la propuesta o modificar manualmente el orden de las paradas antes de abrir la ruta en Google Maps.
 - Se incorporó la decisión D-050 al registro de decisiones y se actualizó el flujo funcional de distribución.
+
+
+## 2026-11-28 — Confirmación de entrega efectiva
+- Se confirmó que retirar un pedido para reparto no significa que esté entregado: queda «Pendiente de entrega» hasta que Lucas registre la recepción efectiva por parte del cliente.
+- Si no se concreta la entrega, el pedido continúa pendiente para una entrega posterior. Si la entrega es parcial, se mantiene pendiente el saldo restante.
+- Se incorporó la decisión D-051 y se actualizó el flujo funcional y los pendientes de incidencias.
