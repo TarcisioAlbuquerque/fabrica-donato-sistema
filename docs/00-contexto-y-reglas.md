@@ -3,7 +3,7 @@
 ## Identidad y alcance
 Proyecto: sistema interno de gestión operativa de Fábrica Donatto.
 
-Este repositorio es privado y exclusivo de Fábrica Donatto. No debe mezclarse con AURA, con el repositorio de metodología web ni con otros proyectos.
+Este repositorio es exclusivo de Fábrica Donatto y no debe mezclarse con otros proyectos.
 
 El objetivo es diseñar un sistema que refleje los procesos reales de la fábrica y conecte pedidos, planificación de producción, inventarios, preparación y distribución.
 
@@ -43,10 +43,13 @@ Estos son roles de especialidad dentro del proceso de trabajo; no implican que h
 7. No crear módulos financieros: precios, cobros, pagos, deudas y ganancias quedan fuera del alcance.
 8. Los grisines no son parte del catálogo general; solo se ofrecen a clientes individualmente autorizados.
 9. No realizar acciones automáticas que fueron reservadas a la decisión de administración.
+10. Lo marcado como propuesta o «A DEFINIR» no se programa hasta convertirse en una decisión aprobada.
+11. Toda decisión nueva debe indicar qué decisiones existentes modifica, reemplaza o complementa; antes de asignar un ID se debe buscar si el asunto ya está registrado.
 
 ## Estado general
 - Relevamiento inicial: aprobado.
 - Documento Funcional v1.0: aprobado.
 - Diseño detallado: en progreso; la aceptación global del diseño completo queda pendiente.
+- Estados del pedido: propuesta documentada en `07-estados-del-pedido.md`; correspondencia interna/cliente pendiente de validación final.
 - Selección tecnológica: pendiente; todavía no corresponde.
 - Implementación: pendiente.
