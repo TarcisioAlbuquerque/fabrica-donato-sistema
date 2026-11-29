@@ -80,3 +80,12 @@
 - Se confirmó que retirar un pedido para reparto no significa que esté entregado: queda «Pendiente de entrega» hasta que Lucas registre la recepción efectiva por parte del cliente.
 - Si no se concreta la entrega, el pedido continúa pendiente para una entrega posterior. Si la entrega es parcial, se mantiene pendiente el saldo restante.
 - Se incorporó la decisión D-051 y se actualizó el flujo funcional y los pendientes de incidencias.
+
+
+## 2026-11-29 — Devoluciones, reservas, cancelaciones y trazabilidad de pedidos
+- Se confirmó que los productos no entregados regresan físicamente a fábrica. Administración evalúa si están aptos para volver al inventario; los dañados se descartan y los incompletos o dudosos quedan bajo gestión interna. Se incorporó D-052.
+- Se confirmó que administración decide cómo asignar o reasignar las unidades disponibles entre pedidos y cuáles deben esperar producción, sin prioridad automática rígida. Se incorporó D-053.
+- Se confirmó que, al cancelar, los productos completos y aptos que están en fábrica vuelven al inventario disponible; los dañados o incompletos quedan bajo gestión interna. Si ya salieron, deben regresar y evaluarse antes de cualquier reingreso. Se incorporó D-054.
+- Se aprobó separar los estados internos detallados de los estados sencillos comunicados al cliente. La correspondencia exacta queda pendiente de diseño. Se incorporó D-055.
+- Se aprobó registrar automáticamente fecha, hora y usuario responsable en las acciones operativas relevantes. Se incorporó D-056.
+- Se actualizaron el Documento Funcional y los pendientes para reflejar estas reglas y retirar como pendientes los asuntos ya resueltos.
