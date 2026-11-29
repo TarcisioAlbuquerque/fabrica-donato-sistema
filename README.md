@@ -1,6 +1,6 @@
 # Sistema de gestión — Fábrica Donatto
 
-Repositorio privado y exclusivo del proyecto Fábrica Donatto. No contiene ni debe incorporar materiales de AURA ni de otros proyectos.
+Repositorio exclusivo del proyecto Fábrica Donatto.
 
 ## Propósito
 Documentar y diseñar el sistema integral de gestión operativa de la fábrica antes de seleccionar tecnologías o comenzar la implementación.
@@ -12,6 +12,10 @@ Documentar y diseñar el sistema integral de gestión operativa de la fábrica a
 - [Decisiones aprobadas](docs/03-decisiones-aprobadas.md)
 - [Pendientes y asuntos no resueltos](docs/04-pendientes.md)
 - [Historial de cambios](docs/05-historial.md)
+- [Glosario](docs/06-glosario.md)
+- [Estados del pedido](docs/07-estados-del-pedido.md)
+- [Contexto para la IA](docs/contexto-para-ia.md)
+- [Requisitos no funcionales](docs/08-requisitos-no-funcionales.md)
 
 ## Método de trabajo
 1. Relevar y comprender la operación real.
@@ -27,3 +31,4 @@ Documentar y diseñar el sistema integral de gestión operativa de la fábrica a
 - No volver a pedir información ya proporcionada en el relevamiento.
 - No seleccionar tecnologías ni programar hasta completar y aprobar el diseño funcional correspondiente.
 - La documentación de este repositorio es exclusiva de Donatto.
+- El repositorio es la fuente de verdad: si un dato no está documentado, se pregunta; no se completa por suposición.
