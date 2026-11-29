@@ -208,7 +208,9 @@ Las etiquetas individuales de paquetes se imprimen por separado en hojas normale
 - Una vez definido el orden, el sistema permite abrir la ruta en Google Maps para realizar el recorrido.
 - La selección y confirmación de pedidos para una ruta no significa que ya fueron entregados a los clientes. Debe registrarse la salida física de los pedidos cuando Lucas los retira para reparto.
 - La vista móvil debe permitir consultar destinatario, dirección y datos necesarios del pedido, y registrar cada entrega con fecha/hora e incidencias.
-- Admitir entrega completa y parcial; mantener saldo pendiente. Para retiro en fábrica, registrar la salida cuando el cliente efectivamente retira el pedido.
+- Cuando Lucas retira un pedido para reparto, se registra su salida física y queda en estado «Pendiente de entrega»; no se marca «Entregado» por salir de fábrica ni por iniciar/completar la ruta.
+- El pedido permanece pendiente hasta que Lucas registre expresamente la entrega efectiva al cliente. Si no logra entregarlo (por ejemplo, cliente ausente o dirección incorrecta), continúa pendiente para una entrega posterior.
+- Admitir entrega completa y parcial. En una entrega parcial, registrar la cantidad efectivamente entregada y mantener pendiente el saldo restante; el pedido solo queda completamente «Entregado» cuando no reste cantidad por entregar. Para retiro en fábrica, registrar la salida cuando el cliente efectivamente retira el pedido.
 
 ## 10. Administración y configuración
 - Administración configura mínimos, márgenes, alertas y criterios de reposición de materias primas y productos terminados.
