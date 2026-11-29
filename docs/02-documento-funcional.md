@@ -94,7 +94,7 @@ Movimientos:
 - Al entregar o retirar físicamente: disminuir stock físico y liberar la reserva correspondiente.
 - Cancelación: liberar la asignación/reserva del pedido. Los productos completos, físicamente disponibles en fábrica y en condiciones aptas vuelven al inventario disponible. Los productos dañados o incompletos no se reincorporan automáticamente: quedan bajo gestión y resolución interna. Si el pedido ya había salido de fábrica, primero debe regresar físicamente y pasar por la evaluación administrativa.
 - Modificación: recalcular las cantidades asignadas y registrar historial.
-- Entrega parcial: registrar únicamente lo efectivamente entregado como entrega al cliente; el saldo no entregado permanece pendiente. Los productos no entregados regresan físicamente a fábrica y no se reincorporan automáticamente al stock disponible.
+- Entrega parcial: registrar únicamente lo efectivamente entregado como entrega al cliente; el saldo no entregado permanece pendiente. Los productos no entregados regresan físicamente a fábrica. Administración evalúa si están completos y aptos para volver al inventario disponible; los dañados se descartan y los incompletos o dudosos quedan bajo gestión interna, sin reincorporación automática.
 - No contar estimaciones ni producción en marcha como stock.
 
 ### Descartes y ajustes
