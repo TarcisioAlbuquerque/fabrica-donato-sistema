@@ -1,13 +1,13 @@
 # 02 — Documento funcional
 
 ## Estado
-Documento Funcional v1.0: aprobado. Este archivo consolida el comportamiento funcional confirmado hasta la fecha. Los asuntos no resueltos se mantienen en `04-pendientes.md`. El diseño detallado completo todavía debe revisarse y aceptarse como conjunto.
+Documento Funcional v1.1 — revisión y consolidación de la base v1.0 aprobada (D-001). Esta revisión incorpora decisiones posteriores y corrige referencias documentales sin reabrir las decisiones aprobadas. Los asuntos no resueltos se mantienen en `04-pendientes.md`. El diseño detallado completo todavía debe revisarse y aceptarse como conjunto.
 
 ## 1. Aplicación web para clientes
 Se construirá una mini aplicación web responsive, integrada con el mismo sistema y base de datos.
 
 ### Acceso y registro
-- El cliente nuevo llega por contacto con Vani y recibe un enlace para realizar pedidos.
+- El cliente nuevo llega por contacto con administración/ventas y recibe un enlace para realizar pedidos.
 - Acceso mediante teléfono verificado con código OTP por SMS o WhatsApp; el canal exacto queda pendiente de evaluación.
 - La sesión debe persistir en el dispositivo y no solicitar código en cada visita; podrá cerrarse, expirar o requerir nueva verificación por seguridad.
 - El registro es automático para cualquier cliente con teléfono verificado; no requiere aprobación administrativa.
@@ -37,7 +37,7 @@ Guardar nombre y apellido, nombre del comercio si corresponde, teléfono verific
 ### Envío e historial
 - Enviar genera ID de pedido y lo ingresa al sistema en estado pendiente de revisión.
 - La notificación de recepción no equivale a confirmación comercial.
-- El cliente consulta el historial y una representación sencilla del avance del pedido. La aplicación mantiene por separado los estados internos detallados para el control operativo y los estados comunicados al cliente; no es obligatorio exponer al cliente cada estado interno. La correspondencia exacta entre ambos niveles se definirá en el diseño de estados.
+- El cliente consulta el historial y una representación sencilla del avance del pedido. La aplicación mantiene por separado los estados internos detallados para el control operativo y los estados comunicados al cliente; no es obligatorio exponer al cliente cada estado interno. La correspondencia exacta entre ambos niveles se documenta como propuesta en `07-estados-del-pedido.md` y permanece pendiente de validación.
 - «Volver a pedir» copia productos y cantidades de un pedido anterior a un carrito nuevo editable; el nuevo pedido es independiente y sigue el flujo normal.
 
 ### Modificaciones de pedidos
@@ -59,7 +59,7 @@ Panel principal en una sola pantalla, organizado por secciones:
 - Notificaciones, incidencias y atención.
 - Accesos a módulos.
 
-Roles funcionales: administración/ventas, inventario, producción, preparación de pedidos y distribución/entregas. Los permisos se asignan por rol y administración puede personalizarlos por usuario. No vincular la lógica a nombres personales. Usuarios iniciales informados: tres administradores (Cami, Vani y Lucas) y la persona que prepara pedidos/actualiza stock.
+Roles funcionales: administración/ventas, inventario, producción, preparación de pedidos y distribución/entregas. Los permisos se asignan por rol y administración puede personalizarlos por usuario. No vincular la lógica a nombres personales. Usuarios iniciales informados: tres usuarios con rol de administración y una persona con funciones de preparación de pedidos/actualización de stock.
 
 El sistema debe funcionar en celular y computadora.
 
@@ -162,9 +162,10 @@ Para materias primas, diferenciar consumo teórico de receta, consumo ajustado e
 - Fórmula general de sugerencia consolidada: consumo previsto de producción + stock mínimo/reserva objetivo − último stock físico registrado. Si el resultado es positivo, puede sugerirse esa necesidad; el cálculo debe respetar unidades compatibles y no inventar conversiones. Evitar duplicar necesidades.
 - Si no hay producción planificada, se considera la necesidad de reposición respecto del mínimo configurado.
 - La sugerencia no modifica el inventario ni genera órdenes automáticas. Administración decide qué comprar y puede ajustar cantidades.
-- Los consumos estimados no descuentan automáticamente materias primas del inventario en esta etapa.
 
 ## 7. Compras, recepción y trazabilidad de materias primas
+
+El alcance de trazabilidad por lote, FEFO y consumo por lote para la primera versión frente a fases posteriores continúa pendiente (P-04). No se debe interpretar esta sección como aprobación de todas esas capacidades para la primera versión.
 - Administración puede registrar proveedor, materia prima, presentación, cantidad comprada, fecha y comprobante opcional.
 - Una compra puede recibirse en varias entregas; permitir recepciones parciales y diferencias entre cantidad comprada y recibida.
 - En cada recepción registrar cantidad efectivamente recibida, fecha de recepción, fecha de fabricación y vencimiento cuando estén disponibles, lote del proveedor y observaciones/diferencias.
@@ -179,6 +180,8 @@ Para materias primas, diferenciar consumo teórico de receta, consumo ajustado e
 - El consumo real registrado no modifica automáticamente las recetas originales. Las recetas solo cambian mediante modificación administrativa.
 
 ## 8. Preparación y etiquetas
+
+Los estados y sus transiciones se detallan en `07-estados-del-pedido.md`.
 
 ### Preparación de pedidos
 - El panel administrativo tendrá una sección de pedidos para preparar.
@@ -202,10 +205,12 @@ Hay dos procesos distintos de identificación y etiquetado:
 Las etiquetas individuales de paquetes se imprimen por separado en hojas normales mediante una impresora convencional; no deben confundirse con las etiquetas adhesivas Xprinter.
 
 ## 9. Distribución y retiro
-- Lucas consulta desde una vista/sección «Pedidos listos» los pedidos que ya están preparados y continúan en fábrica.
+
+Los estados y sus transiciones se detallan en `07-estados-del-pedido.md`.
+- El rol de distribución/entregas consulta desde una vista/sección «Pedidos listos» los pedidos que ya están preparados y continúan en fábrica.
 - Selecciona de esa lista los pedidos que llevará para entregar. Los pedidos no seleccionados permanecen en «Listos» sin cambios.
 - Al confirmar la selección, el sistema propone automáticamente un orden conveniente de las paradas, procurando un recorrido corto y evitando vueltas o retrocesos innecesarios. La propuesta es orientativa y debe considerar las direcciones seleccionadas.
-- Lucas también puede ordenar manualmente las paradas y modificar el orden sugerido antes de iniciar el recorrido.
+- La persona responsable de distribución también puede ordenar manualmente las paradas y modificar el orden sugerido antes de iniciar el recorrido.
 - Una vez definido el orden, el sistema permite abrir la ruta en Google Maps para realizar el recorrido.
 - La selección y confirmación de pedidos para una ruta no significa que ya fueron entregados a los clientes. Debe registrarse la salida física de los pedidos cuando Lucas los retira para reparto.
 - La vista móvil debe permitir consultar destinatario, dirección y datos necesarios del pedido, y registrar cada entrega con incidencias.
@@ -223,4 +228,4 @@ Las etiquetas individuales de paquetes se imprimen por separado en hojas normale
 - El sistema registra automáticamente la fecha y hora, junto con el usuario responsable, en las acciones operativas relevantes: confirmaciones y modificaciones, asignaciones/reasignaciones de reservas, cancelaciones, salida física, entrega completa o parcial, devolución a fábrica y evaluación/disposición administrativa de productos devueltos. No se requiere que el usuario introduzca manualmente la fecha y hora.
 
 ## 11. Fuera de alcance confirmado
-No desarrollar módulo financiero de precios, cobros, pagos, deudas o ganancias. Los precios particulares son gestionados por Vani.
+No desarrollar módulo financiero de precios, cobros, pagos, deudas o ganancias. Los precios particulares son gestionados por administración/finanzas.
