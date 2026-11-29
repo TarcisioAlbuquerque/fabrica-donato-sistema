@@ -23,6 +23,8 @@ Este documento evita convertir hipótesis en requisitos. Los temas listados no e
 - Selección de pedidos para rutas confirmada: Lucas selecciona desde «Pedidos listos» los pedidos que llevará, confirma y el sistema genera una ruta abrible en Google Maps. Los pedidos no seleccionados siguen en «Listos».
 - Orden de ruta confirmado: el sistema propone automáticamente un recorrido corto y evita vueltas innecesarias; Lucas también puede ordenar manualmente las paradas antes de abrir la ruta en Google Maps.
 - Definir detalles de urgencias y el flujo exacto de registro, manteniendo la decisión confirmada de que deben registrarse en el sistema.
+- Definir el límite de reintentos de entrega y si habrá un plazo máximo para mantener un pedido en «Pendiente de entrega».
+- Completar el catálogo de incidencias de distribución y sus procedimientos internos de resolución. Las reglas de devolución física y evaluación administrativa ya están aprobadas (D-052).
 
 ## Aplicación cliente y comunicaciones
 - Elegir canal de OTP: SMS o WhatsApp, tras comparar integraciones y costos.
@@ -39,8 +41,13 @@ Este documento evita convertir hipótesis en requisitos. Los temas listados no e
 - Realizar relevamiento de stock físico inicial de productos terminados y materias primas.
 - Cargar parámetros administrativos de mínimos y alertas cuando se disponga de los datos.
 - Definir detalle de sectores/ubicaciones de materias primas.
-- Definir el detalle de las incidencias de distribución y su resolución. Regla ya confirmada: los pedidos retirados para reparto permanecen «Pendientes de entrega» hasta que Lucas registre la entrega efectiva; si no se entregan, continúan pendientes. En entregas parciales, permanece pendiente el saldo restante.
+- Definir el límite de reintentos de entrega y el plazo máximo de permanencia en «Pendiente de entrega».
+- Completar el catálogo de incidencias de distribución y sus procedimientos internos. Las reglas de devolución física y evaluación administrativa ya están confirmadas (D-052).
 
 ## Tecnología e implementación
 - Selección de stack, arquitectura, hosting, base de datos, autenticación, seguridad, integraciones y despliegue: pendiente para una fase posterior al diseño funcional.
 - No comenzar implementación hasta que el diseño funcional integral esté revisado y aceptado.
+
+
+## Estados del pedido
+- Definir la correspondencia exacta entre los estados internos y los estados simplificados que verá el cliente. La separación de ambos niveles ya está aprobada (D-055).
