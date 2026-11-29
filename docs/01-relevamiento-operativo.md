@@ -54,8 +54,8 @@ Al retirar el permiso de grisines, el producto debe desaparecer de toda la exper
 ## Clientes y ventas
 - Hay clientes recurrentes, distribuidores, particulares y comercios.
 - No se desea clasificar a los comercios por rubros específicos.
-- Cada cliente tiene un precio particular que se consulta con Vani.
-- Vani gestiona el aspecto comercial y financiero.
+- Cada cliente tiene un precio particular que se consulta con administración/finanzas.
+- Administración/finanzas gestiona el aspecto comercial y financiero.
 - Finanzas, cobros, pagos, deudas y ganancias están fuera del alcance del sistema.
 - Debe existir historial de pedidos por cliente.
 
@@ -118,6 +118,16 @@ Presentaciones habituales informadas:
 
 El consumo estimado no descuenta automáticamente el stock de materias primas. Puede compararse con el último conteo físico para señalar faltantes posibles. Las compras son sugerencias para decisión administrativa, no órdenes automáticas.
 
+
+
+### Criterios de stock mínimo de materias primas
+- Los condimentos e ingredientes secundarios tendrán un umbral mínimo orientativo de entre 1 kg y 1,5 kg por ingrediente. El umbral aplicable debe poder definirse individualmente, dentro de ese criterio.
+- Para ingredientes principales de producción, como harina, aceite y levadura, el umbral no será una cantidad fija universal: se calculará según el consumo necesario para sostener entre 3 y 4 producciones completas.
+- El objetivo es emitir la alerta con anticipación suficiente para que administración pueda comprar antes de comprometer la continuidad de producción.
+- El sistema calculará necesidades con las recetas y la planificación de producción, y presentará sugerencias de compra. Administración decide qué comprar y en qué cantidad.
+- No asumir conversiones entre unidades de consumo y compra/recepción; las equivalencias deben estar confirmadas.
+
+
 ## Recepción e inventario
 Existe una planilla separada de recepción para registrar ingresos: proveedor, cantidad, fecha de recepción, fecha de fabricación, vencimiento y otros datos. La recepción actualiza inventario general y conserva historial.
 
@@ -126,25 +136,18 @@ Los mínimos de productos terminados y los criterios de alerta/reposición son c
 Los productos terminados dañados se descartan directamente; no se aprovechan ni se reincorporan a producción. El descarte se registra en el sistema como movimiento de inventario.
 
 ## Preparación y etiquetas
-- Cate/Cati suele preparar pedidos y transcribir sabor, cantidad y cliente a etiquetas adhesivas de cajas.
+- El rol de preparación de pedidos transcribe sabor, cantidad y cliente a etiquetas adhesivas de cajas.
 - El sistema debe generar etiquetas al confirmar pedido, pero no imprimirlas automáticamente.
-- Cati revisa las etiquetas en pantalla y pulsa «Imprimir» desde la computadora conectada a Xprinter.
+- La persona responsable de preparación revisa las etiquetas en pantalla y pulsa «Imprimir» desde la computadora conectada a Xprinter.
 - Etiquetas adhesivas de cajas/pedidos: Xprinter.
 - Etiquetas individuales de paquetes: impresora convencional, hojas normales.
 - Modelo exacto de Xprinter, tamaño de etiqueta y conexión/servicio local: verificar en implementación.
 - La preparación puede esperar a que termine producción si falta un producto. La preparación parcial no está definida; no asumir.
 
 ## Distribución y retiros
-- Lucas realiza principalmente entregas martes y jueves, a veces viernes u otros días.
-- Actualmente recibe una planilla y coordina con Cate para confirmar que los pedidos estén listos; organiza rutas con Google Maps.
+- El rol de distribución/entregas realiza principalmente entregas martes y jueves, a veces viernes u otros días.
+- Actualmente recibe una planilla y coordina con preparación de pedidos para confirmar que los pedidos estén listos; organiza rutas con Google Maps.
 - En el futuro se contempla una vista móvil de reparto con pedidos listos, destinatario, dirección, registro de entrega, fecha/hora e incidencias.
 - Se admite entrega completa o parcial. En una entrega parcial se conserva el saldo pendiente.
 - Para retiro en fábrica, registrar entrega/retiro y el evento.
 - Los clientes indican fecha deseada; Donatto confirma. La fecha no es garantizada hasta ser confirmada.
-
-### Criterios de stock mínimo de materias primas
-- Los condimentos e ingredientes secundarios tendrán un umbral mínimo orientativo de entre 1 kg y 1,5 kg por ingrediente. El umbral aplicable debe poder definirse individualmente, dentro de ese criterio.
-- Para ingredientes principales de producción, como harina, aceite y levadura, el umbral no será una cantidad fija universal: se calculará según el consumo necesario para sostener entre 3 y 4 producciones completas.
-- El objetivo es emitir la alerta con anticipación suficiente para que administración pueda comprar antes de comprometer la continuidad de producción.
-- El sistema calculará necesidades con las recetas y la planificación de producción, y presentará sugerencias de compra. Administración decide qué comprar y en qué cantidad.
-- No asumir conversiones entre unidades de consumo y compra/recepción; las equivalencias deben estar confirmadas.
