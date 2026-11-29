@@ -39,7 +39,7 @@ Este documento evita convertir hipótesis en requisitos. Los temas listados no e
 - Realizar relevamiento de stock físico inicial de productos terminados y materias primas.
 - Cargar parámetros administrativos de mínimos y alertas cuando se disponga de los datos.
 - Definir detalle de sectores/ubicaciones de materias primas.
-- Definir detalle final de incidencias en distribución, sin inventar estados no confirmados.
+- Definir el detalle de las incidencias de distribución y su resolución. Regla ya confirmada: los pedidos retirados para reparto permanecen «Pendientes de entrega» hasta que Lucas registre la entrega efectiva; si no se entregan, continúan pendientes. En entregas parciales, permanece pendiente el saldo restante.
 
 ## Tecnología e implementación
 - Selección de stack, arquitectura, hosting, base de datos, autenticación, seguridad, integraciones y despliegue: pendiente para una fase posterior al diseño funcional.
