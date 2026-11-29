@@ -37,7 +37,7 @@ Guardar nombre y apellido, nombre del comercio si corresponde, teléfono verific
 ### Envío e historial
 - Enviar genera ID de pedido y lo ingresa al sistema en estado pendiente de revisión.
 - La notificación de recepción no equivale a confirmación comercial.
-- El cliente consulta historial y estados: Recibido, En revisión, Confirmado, En preparación, Listo, Entrega parcial, Entregado y Cancelado. Los estados internos pueden ser más detallados.
+- El cliente consulta el historial y una representación sencilla del avance del pedido. La aplicación mantiene por separado los estados internos detallados para el control operativo y los estados comunicados al cliente; no es obligatorio exponer al cliente cada estado interno. La correspondencia exacta entre ambos niveles se definirá en el diseño de estados.
 - «Volver a pedir» copia productos y cantidades de un pedido anterior a un carrito nuevo editable; el nuevo pedido es independiente y sigue el flujo normal.
 
 ### Modificaciones de pedidos
@@ -86,18 +86,19 @@ Definiciones:
 - Disponible = físico − reservado.
 
 Movimientos:
-- Al confirmar pedido: reservar cantidades disponibles; no descontar stock físico.
+- Al confirmar un pedido: identificar las cantidades disponibles y faltantes; la confirmación no descuenta stock físico.
+- La asignación de las unidades disponibles a los pedidos queda bajo decisión de administración. Administración puede asignarlas, reasignarlas entre pedidos o decidir que un pedido espere producción. No se aplica una prioridad automática rígida por orden de confirmación.
 - Faltantes: quedan identificados como pendientes de producción.
 - Al registrar la producción real y cerrar la jornada: aumentar stock físico con las cantidades efectivamente contadas.
 - Al marcar pedido «Listo»: no disminuir stock físico; permanece reservado en fábrica.
 - Al entregar o retirar físicamente: disminuir stock físico y liberar la reserva correspondiente.
-- Cancelación: liberar reserva.
-- Modificación: recalcular reservas y registrar historial.
-- Entrega parcial: descontar lo entregado, liberar reserva solo por lo entregado y mantener el saldo pendiente.
+- Cancelación: liberar la asignación/reserva del pedido. Los productos completos, físicamente disponibles en fábrica y en condiciones aptas vuelven al inventario disponible. Los productos dañados o incompletos no se reincorporan automáticamente: quedan bajo gestión y resolución interna. Si el pedido ya había salido de fábrica, primero debe regresar físicamente y pasar por la evaluación administrativa.
+- Modificación: recalcular las cantidades asignadas y registrar historial.
+- Entrega parcial: registrar únicamente lo efectivamente entregado como entrega al cliente; el saldo no entregado permanece pendiente. Los productos no entregados regresan físicamente a fábrica y no se reincorporan automáticamente al stock disponible.
 - No contar estimaciones ni producción en marcha como stock.
 
 ### Descartes y ajustes
-- Los productos terminados dañados se descartan directamente; no se aprovechan ni se reincorporan a producción.
+- Los productos terminados dañados se descartan directamente; no se aprovechan ni se reincorporan a producción. Los productos incompletos o con alguna condición dudosa quedan bajo evaluación y resolución interna, sin volver al inventario disponible hasta que administración determine su disposición.
 - El descarte registra producto/sabor, cantidad en paquetes individuales, lote si está identificado, fecha, responsable y observaciones opcionales.
 - El sistema actualiza cajas cerradas, paquetes sueltos y total según corresponda, y conserva el historial.
 - Otros movimientos extraordinarios deben quedar identificados por motivo, cantidad, fecha, responsable y lote cuando corresponda. No eliminar movimientos anteriores: corregir mediante un nuevo registro vinculado.
@@ -207,16 +208,19 @@ Las etiquetas individuales de paquetes se imprimen por separado en hojas normale
 - Lucas también puede ordenar manualmente las paradas y modificar el orden sugerido antes de iniciar el recorrido.
 - Una vez definido el orden, el sistema permite abrir la ruta en Google Maps para realizar el recorrido.
 - La selección y confirmación de pedidos para una ruta no significa que ya fueron entregados a los clientes. Debe registrarse la salida física de los pedidos cuando Lucas los retira para reparto.
-- La vista móvil debe permitir consultar destinatario, dirección y datos necesarios del pedido, y registrar cada entrega con fecha/hora e incidencias.
-- Cuando Lucas retira un pedido para reparto, se registra su salida física y queda en estado «Pendiente de entrega»; no se marca «Entregado» por salir de fábrica ni por iniciar/completar la ruta.
-- El pedido permanece pendiente hasta que Lucas registre expresamente la entrega efectiva al cliente. Si no logra entregarlo (por ejemplo, cliente ausente o dirección incorrecta), continúa pendiente para una entrega posterior.
-- Admitir entrega completa y parcial. En una entrega parcial, registrar la cantidad efectivamente entregada y mantener pendiente el saldo restante; el pedido solo queda completamente «Entregado» cuando no reste cantidad por entregar. Para retiro en fábrica, registrar la salida cuando el cliente efectivamente retira el pedido.
+- La vista móvil debe permitir consultar destinatario, dirección y datos necesarios del pedido, y registrar cada entrega con incidencias.
+- Cuando el repartidor retira un pedido para reparto, se registra su salida física y queda en estado «Pendiente de entrega»; no se marca «Entregado» por salir de fábrica ni por iniciar/completar la ruta.
+- El pedido permanece pendiente hasta que se registre expresamente la entrega efectiva al cliente. Si no logra entregarse, continúa pendiente para una entrega posterior.
+- Admitir entrega completa y parcial. En una entrega parcial, registrar la cantidad efectivamente entregada y mantener pendiente el saldo restante; el pedido solo queda completamente «Entregado» cuando no reste cantidad por entregar.
+- Los productos que no se entreguen deben regresar físicamente a fábrica. Administración evalúa su estado y determina si están aptos para reincorporarse al inventario disponible. Los dañados se descartan conforme a la regla de productos dañados; los incompletos o dudosos quedan bajo gestión interna y no se reincorporan automáticamente.
+- Para retiro en fábrica, registrar la salida cuando el cliente efectivamente retira el pedido.
 
 ## 10. Administración y configuración
 - Administración configura mínimos, márgenes, alertas y criterios de reposición de materias primas y productos terminados.
 - Administración configura paquetes por caja para cada producto/sabor.
 - Administración configura permisos individuales según perfiles funcionales.
 - Toda modificación de parámetros críticos debe conservar historial de quién cambió qué y cuándo.
+- El sistema registra automáticamente la fecha y hora, junto con el usuario responsable, en las acciones operativas relevantes: confirmaciones y modificaciones, asignaciones/reasignaciones de reservas, cancelaciones, salida física, entrega completa o parcial, devolución a fábrica y evaluación/disposición administrativa de productos devueltos. No se requiere que el usuario introduzca manualmente la fecha y hora.
 
 ## 11. Fuera de alcance confirmado
 No desarrollar módulo financiero de precios, cobros, pagos, deudas o ganancias. Los precios particulares son gestionados por Vani.
