@@ -1,53 +1,47 @@
 # 04 — Pendientes y asuntos no resueltos
 
-Este documento evita convertir hipótesis en requisitos. Los temas listados no están definidos todavía o requieren datos reales para configuración. Los criterios generales de configuración administrativa ya están definidos; no hace falta fijar ahora los valores concretos.
+Este documento contiene únicamente asuntos abiertos. Las decisiones aprobadas se consultan en `03-decisiones-aprobadas.md`; no se vuelven a listar como pendientes. Las propuestas P-xx no son requisitos aprobados ni deben programarse hasta su resolución.
 
-## Materias primas y abastecimiento
-- Confirmar equivalencias de compra/recepción para líquidos cuando sea necesario (por ejemplo, cómo relacionar gramos de consumo con bidones o litros); nunca asumir densidad.
-- Confirmar cantidad exacta de malta por balde (dato informado: aproximadamente 15 kg).
-- Definir presentaciones exactas de los demás condimentos e ingredientes variables.
-- Definir unidades de compra y cantidades exactas de todas las materias primas.
-- Confirmar las equivalencias de unidades necesarias para calcular cobertura de ingredientes principales cuando la compra/recepción se expresa en presentaciones distintas de la unidad de consumo; no asumir conversiones.
-- Cargar posteriormente los mínimos, márgenes de seguridad, niveles de alerta y anticipación de reposición configurados por administración para cada ingrediente.
-- Definir datos reales de vida útil, lotes y vencimientos disponibles por materia prima.
-- Completar datos de proveedores.
+## Bloqueantes para cerrar el diseño funcional
 
-## Recetas y rendimientos
-- Consolidar en el repositorio el detalle literal de las recetas completas de los 14 sabores y sus ingredientes adicionales desde la información ya aportada en el relevamiento original; no volver a solicitar al usuario que las envíe.
-- Validar rendimientos reales por sabor y tamaño de tanda.
-- Definir datos de vida útil y vencimiento de productos terminados con información real.
+- **P-04 — Alcance de trazabilidad en la primera versión:** decidir qué parte de lotes de materias primas, FEFO y consumo por lote se implementa inicialmente y qué queda para una fase posterior.
+- **Recetas:** transcribir al repositorio el contenido literal de las recetas completas de los 14 sabores y los ingredientes adicionales desde los registros originales ya compartidos. No volver a solicitarlas al usuario; verificar su fidelidad con la información original disponible.
+- **Rendimientos:** validar rendimiento real por sabor y tamaño de tanda.
+- **Estados del pedido:** validar el flujo propuesto en `07-estados-del-pedido.md` con administración, preparación y distribución. La separación entre estados internos y estados comunicados al cliente ya está aprobada (D-055); falta cerrar el mapeo exacto.
+- **Recorrido operativo:** realizar el recorrido en papel por módulo con los roles operativos, siguiendo un día real desde pedido hasta entrega (P-08). Es una actividad de validación, no una función del sistema.
 
-## Pedidos y preparación
-- Preparación parcial descartada: se espera hasta disponer del pedido completo, se prepara todo junto y se marca «Listo» al finalizar. Esta decisión ya está confirmada.
-- Flujo posterior a «Listo» confirmado: el pedido permanece en la sección «Listos» hasta que Lucas lo retire para reparto o el cliente lo retire en fábrica. La salida física se registra en ese momento; no confundir «Listo» con «Entregado».
-- Selección de pedidos para rutas confirmada: Lucas selecciona desde «Pedidos listos» los pedidos que llevará, confirma y el sistema genera una ruta abrible en Google Maps. Los pedidos no seleccionados siguen en «Listos».
-- Orden de ruta confirmado: el sistema propone automáticamente un recorrido corto y evita vueltas innecesarias; Lucas también puede ordenar manualmente las paradas antes de abrir la ruta en Google Maps.
-- Definir detalles de urgencias y el flujo exacto de registro, manteniendo la decisión confirmada de que deben registrarse en el sistema.
-- Definir el límite de reintentos de entrega y si habrá un plazo máximo para mantener un pedido en «Pendiente de entrega».
-- Completar el catálogo de incidencias de distribución y sus procedimientos internos de resolución. Las reglas de devolución física y evaluación administrativa ya están aprobadas (D-052).
+## Importantes — decisiones y definiciones pendientes
 
-## Aplicación cliente y comunicaciones
-- Elegir canal de OTP: SMS o WhatsApp, tras comparar integraciones y costos.
-- Definir proveedor e integración de WhatsApp y comportamiento técnico de los reintentos.
-- Definir textos definitivos de notificaciones. La notificación interna adicional al marcar un pedido «Listo» no se requiere; alcanza con actualizar y mostrar el estado en el panel.
+- **P-03 — Stock estimado de materias primas:** decidir si se muestra una estimación basada en último conteo, recepciones y consumo estimado, claramente rotulada y fechada. No debe confundirse con stock físico.
+- **P-05 — Edición simultánea:** definir el comportamiento cuando dos usuarios editan el mismo pedido; evitar que una edición sobrescriba silenciosamente otra.
+- **P-06 — WhatsApp:** confirmar consentimiento del cliente, plantillas aprobadas y costos del proveedor antes de activar envíos automáticos.
+- **P-07 — Permiso de grisines:** definir qué sucede con pedidos abiertos y con «Volver a pedir» cuando se retira la autorización de grisines a un cliente.
+- **P-09 — Sugerencia de producción para mañana:** definir cómo calcular y rotular la sugerencia cuando se prepara entre las 12:00 y 13:00 y la jornada actual todavía no fue cerrada.
+- **Incidencias de distribución:** completar catálogo de incidencias y procedimientos internos de resolución.
+- **Reintentos de entrega:** definir cantidad máxima de reintentos y si existe un plazo máximo de permanencia en «Pendiente de entrega».
+- **Cambios de modalidad/entrega parcial antes de disponibilidad completa:** confirmar si se admite alguna excepción al flujo de preparación completa de D-045; no asumirla.
+- **Urgencias:** definir el detalle del registro y tratamiento de urgencias, manteniendo que deben registrarse en el sistema.
+- **Unidades de compra:** confirmar equivalencias necesarias entre unidad de consumo y presentación de compra/recepción (por ejemplo, aceite en bidones/litros frente a gramos de receta). No asumir densidades.
+- **Presentaciones:** confirmar cantidad exacta de malta por balde (dato aproximado: 15 kg), presentaciones exactas de otros condimentos e ingredientes y cantidades habituales de compra.
+- **Proveedores:** completar datos reales de proveedores y sus materias primas asociadas.
+- **Vida útil y vencimientos:** definir datos reales disponibles para materias primas y productos terminados.
+- **Stock inicial:** realizar relevamiento físico inicial de productos terminados y materias primas.
+- **Mínimos y alertas:** cargar los parámetros administrativos cuando estén definidos; el sistema ya debe permitir configurarlos.
+- **Ubicaciones:** completar los sectores/ubicaciones de materias primas; registrar sector/ubicación, no pasillos.
+- **Pérdidas y descartes de materias primas:** definir registro de mermas, vencidos y descartes.
+- **Acceso de clientes:** elegir canal OTP (SMS o WhatsApp), tras comparar integraciones y costos.
+- **Notificaciones:** definir proveedor de WhatsApp, integración, textos definitivos y comportamiento técnico de reintentos.
+- **Impresión:** verificar modelo exacto de Xprinter, tamaño de etiqueta y conexión/servicio local; definir plantillas de etiquetas de pedidos surtidos y paquetes individuales.
+- **Personas y roles actuales:** no usar nombres personales en la lógica. Si fuera necesario distinguir identidades operativas para el relevamiento, aclarar si Cate y Cati son la misma persona o dos personas; esto no bloquea el diseño de roles genéricos.
 
-## Equipos e impresión
-- Verificar modelo exacto de Xprinter.
-- Confirmar tamaño de etiqueta adhesiva.
-- Definir conexión y servicio local de impresión.
-- Definir la plantilla de las etiquetas de pedidos surtidos para Xprinter y la de etiquetas individuales de paquetes para impresora convencional. La identificación de cajas por sabor durante producción/almacenamiento es manual e independiente del sistema, por lo que queda fuera del desarrollo de plantillas de la aplicación.
+## Requisitos tecnológicos y no funcionales
 
-## Inventario y operación
-- Realizar relevamiento de stock físico inicial de productos terminados y materias primas.
-- Cargar parámetros administrativos de mínimos y alertas cuando se disponga de los datos.
-- Definir detalle de sectores/ubicaciones de materias primas.
-- Definir el límite de reintentos de entrega y el plazo máximo de permanencia en «Pendiente de entrega».
-- Completar el catálogo de incidencias de distribución y sus procedimientos internos. Las reglas de devolución física y evaluación administrativa ya están confirmadas (D-052).
+- Selección de stack, arquitectura, hosting, base de datos, autenticación, seguridad, integraciones y despliegue: pendiente para la etapa tecnológica posterior a la aceptación global del diseño.
+- Requisitos no funcionales iniciales: consultar `08-requisitos-no-funcionales.md`; faltan decisiones de detalle y validación.
 
-## Tecnología e implementación
-- Selección de stack, arquitectura, hosting, base de datos, autenticación, seguridad, integraciones y despliegue: pendiente para una fase posterior al diseño funcional.
-- No comenzar implementación hasta que el diseño funcional integral esté revisado y aceptado.
+## Propuestas cerradas — no reabrir
 
-
-## Estados del pedido
-- Definir la correspondencia exacta entre los estados internos y los estados simplificados que verá el cliente. La separación de ambos niveles ya está aprobada (D-055).
+- **P-01:** resuelta por D-052 (devolución física y evaluación administrativa).
+- **P-02:** resuelta por D-053 (asignación y reasignación administrativa de reservas).
+- **Cancelación de pedidos:** resuelta por D-054.
+- **Preparación parcial:** descartada por D-045.
