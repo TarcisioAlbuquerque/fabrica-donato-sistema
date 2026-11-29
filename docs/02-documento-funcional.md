@@ -191,7 +191,7 @@ Los estados y sus transiciones se detallan en `07-estados-del-pedido.md`.
 - Solo al terminar el armado completo se marca «Listo».
 - Al marcar el pedido «Listo», el cambio de estado queda visible en el panel administrativo. No se requiere una notificación adicional a Administración/Ventas.
 - El pedido permanece en la sección «Listos» mientras siga físicamente en fábrica, aunque esté preparado.
-- «Listo» no equivale a «Entregado»: cuando Lucas retira el pedido para reparto o cuando el cliente lo retira en fábrica, se registra la salida física y el pedido pasa al estado de entrega/retiro correspondiente.
+- «Listo» no equivale a «Entregado»: cuando distribución retira el pedido para reparto o cuando el cliente lo retira en fábrica, se registra la salida física y el pedido pasa al estado de entrega/retiro correspondiente.
 - La salida física descuenta del stock los paquetes entregados y libera la reserva correspondiente. Si la entrega es parcial, se descuenta y libera únicamente la parte efectivamente entregada, conservando el saldo pendiente.
 - Tener stock disponible no significa que el pedido ya esté preparado; «Listo» confirma que el armado terminó.
 - No registrar separaciones parciales ni crear un flujo adicional para ellas.
@@ -212,7 +212,7 @@ Los estados y sus transiciones se detallan en `07-estados-del-pedido.md`.
 - Al confirmar la selección, el sistema propone automáticamente un orden conveniente de las paradas, procurando un recorrido corto y evitando vueltas o retrocesos innecesarios. La propuesta es orientativa y debe considerar las direcciones seleccionadas.
 - La persona responsable de distribución también puede ordenar manualmente las paradas y modificar el orden sugerido antes de iniciar el recorrido.
 - Una vez definido el orden, el sistema permite abrir la ruta en Google Maps para realizar el recorrido.
-- La selección y confirmación de pedidos para una ruta no significa que ya fueron entregados a los clientes. Debe registrarse la salida física de los pedidos cuando Lucas los retira para reparto.
+- La selección y confirmación de pedidos para una ruta no significa que ya fueron entregados a los clientes. Debe registrarse la salida física de los pedidos cuando distribución los retira para reparto.
 - La vista móvil debe permitir consultar destinatario, dirección y datos necesarios del pedido, y registrar cada entrega con incidencias.
 - Cuando el repartidor retira un pedido para reparto, se registra su salida física y queda en estado «Pendiente de entrega»; no se marca «Entregado» por salir de fábrica ni por iniciar/completar la ruta.
 - El pedido permanece pendiente hasta que se registre expresamente la entrega efectiva al cliente. Si no logra entregarse, continúa pendiente para una entrega posterior.
