@@ -7,7 +7,7 @@ export default async function OrdersPage() {
   const supabase = await createClient();
   const [ordersResult,customersResult,addressesResult,productsResult,userResult] = await Promise.all([
     supabase.from("orders").select("id,order_number,customer_id,status,fulfillment,requested_date,confirmed_date,created_at").order("created_at",{ascending:false}).limit(100),
-    supabase.from("customers").select("id,first_name,last_name,business_name,grisines_authorized,is_active").eq("is_active",true).order("first_name"),
+    supabase.from("customers").select("id,first_name,last_name,business_name,grisines_authorized,is_active").order("first_name"),
     supabase.from("customer_addresses").select("id,customer_id,label,address,locality").order("created_at"),
     supabase.from("products").select("id,line,flavor,package_weight_g,units_per_box,is_active").eq("is_active",true).order("line").order("flavor"),
     supabase.auth.getUser(),
