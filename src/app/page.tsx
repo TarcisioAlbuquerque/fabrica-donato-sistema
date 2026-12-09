@@ -1,4 +1,5 @@
 import { Activity, ClipboardList, Factory, Package, Truck, AlertTriangle, ArrowUpRight, Clock3 } from "lucide-react";
+import LogoutButton from "@/components/logout-button";
 
 const modules = [
   { title: "Pedidos", detail: "Recepción, revisión y confirmación", icon: ClipboardList, status: "Módulo base" },
@@ -10,7 +11,7 @@ const modules = [
 export default function Home() {
   return <main className="shell">
     <aside className="sidebar"><div className="brand"><span className="brand-mark">D</span><div><strong>DONATTO</strong><small>GESTIÓN DE FÁBRICA</small></div></div><div className="side-label">OPERACIÓN</div><nav><a className="active" href="#inicio"><Activity size={17}/> Resumen</a><a href="#pedidos"><ClipboardList size={17}/> Pedidos</a><a href="#produccion"><Factory size={17}/> Producción</a><a href="#inventario"><Package size={17}/> Inventario</a><a href="#distribucion"><Truck size={17}/> Distribución</a></nav><div className="sidebar-foot"><span className="online-dot"/> Entorno de trabajo<br/><small>Configuración inicial</small></div></aside>
-    <section className="main" id="inicio"><header className="topbar"><div><span className="eyebrow">SISTEMA OPERATIVO</span><h1>Panel de gestión</h1></div><div className="top-meta"><span className="env-pill">FASE DE IMPLEMENTACIÓN</span><div className="avatar">AD</div></div></header>
+    <section className="main" id="inicio"><header className="topbar"><div><span className="eyebrow">SISTEMA OPERATIVO</span><h1>Panel de gestión</h1></div><div className="top-meta"><span className="env-pill">FASE DE IMPLEMENTACIÓN</span><div className="avatar">D</div><LogoutButton /></div></header>
       <section className="welcome"><div><span className="eyebrow light">FÁBRICA DONATTO</span><h2>La operación, en un solo lugar.</h2><p>Gestión conectada de pedidos, producción, inventario y distribución.</p></div><div className="welcome-icon"><Factory size={46} strokeWidth={1.2}/></div></section>
       <div className="section-heading"><div><span className="eyebrow">CENTRO DE OPERACIONES</span><h3>Áreas de trabajo</h3></div><span className="muted">Módulos del sistema</span></div>
       <div className="module-grid">{modules.map(({title,detail,icon:Icon,status})=><article className="module-card" key={title}><div className="module-top"><span className="module-icon"><Icon size={20}/></span><ArrowUpRight size={17} className="arrow"/></div><h4>{title}</h4><p>{detail}</p><div className="module-bottom"><span className="status-dot"/>{status}</div></article>)}</div>
