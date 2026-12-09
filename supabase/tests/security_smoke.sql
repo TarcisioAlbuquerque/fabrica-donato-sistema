@@ -1,4 +1,4 @@
--- Ejecutar después de aplicar 0001 a 0005 en un proyecto Supabase de prueba.
+-- Ejecutar después de aplicar 0001 a 0006 en un proyecto Supabase de prueba.
 -- Verificaciones estructurales; no reemplaza pruebas funcionales con usuarios por rol.
 do $$
 declare
@@ -37,7 +37,8 @@ begin
 
   if to_regprocedure('public.create_internal_order(uuid,public.fulfillment_type,uuid,date,text,jsonb)') is null
      or to_regprocedure('public.confirm_internal_order(uuid)') is null
-     or to_regprocedure('public.set_order_reservations(uuid,jsonb)') is null then
+     or to_regprocedure('public.set_order_reservations(uuid,jsonb)') is null
+     or to_regprocedure('public.cancel_internal_order(uuid)') is null then
     raise exception 'Faltan funciones transaccionales de pedidos.';
   end if;
 
