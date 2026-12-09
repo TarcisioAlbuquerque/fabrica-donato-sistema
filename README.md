@@ -16,6 +16,9 @@ Construir el sistema integral de gestión operativa de Fábrica Donatto, manteni
 - [Estados del pedido](docs/07-estados-del-pedido.md)
 - [Contexto para la IA](docs/contexto-para-ia.md)
 - [Requisitos no funcionales](docs/08-requisitos-no-funcionales.md)
+- [Arquitectura técnica](docs/09-arquitectura-tecnica.md)
+- [Plan de implementación](docs/10-plan-de-implementacion.md)
+- [Seguridad y acceso](docs/11-seguridad-y-acceso.md)
 
 ## Método de trabajo
 1. Relevar y comprender la operación real.
