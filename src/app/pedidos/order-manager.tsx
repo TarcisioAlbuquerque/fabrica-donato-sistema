@@ -92,6 +92,14 @@ export default function OrderManager({orders,customers,addresses,products,orderI
     setSuccess("Pedido confirmado. Administración debe asignar las reservas.");router.refresh();
   }
 
+  async function cancelOrder(orderId:string){
+    setLoading(true);setError("");setSuccess("");const supabase=createClient();
+    const {error:rpcError}=await supabase.rpc("cancel_internal_order",{p_order_id:orderId});
+    setLoading(false);
+    if(rpcError){setError("No se pudo cancelar. Si el pedido salió de fábrica, primero debe regresar y ser evaluado.");return;}
+    setSuccess("Pedido cancelado y reservas liberadas. El stock físico no fue modificado.");router.refresh();
+  }
+
   return <section className="order-content">
     <div className="order-toolbar"><div className="inventory-summary"><div><strong>{orders.length}</strong><span>Pedidos recientes</span></div><div><strong>{orders.filter(o=>["received","review"].includes(o.status)).length}</strong><span>Pendientes de revisión</span></div><div><strong>{orders.filter(o=>["confirmed","waiting_production"].includes(o.status)).length}</strong><span>Confirmados / producción</span></div></div>{canCreate&&<button className="inventory-submit" type="button" onClick={()=>{setShowForm(!showForm);setError("");}}>{showForm?"Cerrar":"Nuevo pedido"}</button>}</div>
     {success&&<p className="inventory-success" role="status">{success}</p>}{error&&<p className="inventory-error" role="alert">{error}</p>}
@@ -118,7 +126,7 @@ export default function OrderManager({orders,customers,addresses,products,orderI
         <div className="order-card-main"><div><span className="eyebrow">PEDIDO Nº {order.order_number}</span><h2>{customerName(order.customer_id)}</h2><p>{order.fulfillment==="delivery"?"Entrega":"Retiro en fábrica"} · {order.requested_date?"Solicitado: "+order.requested_date.split("-").reverse().join("/"):"Fecha a coordinar"}</p></div><span className={"inventory-status "+(["delivered","ready"].includes(order.status)?"known":"pending")}>{statusLabels[order.status]||order.status}</span></div>
         <div className="order-item-list">{orderLines.map(item=><div key={item.id}><span>{productNames.get(item.product_id)||"Producto"}</span><span>{item.boxes} cajas de {item.units_per_box_snapshot} + {item.loose_packages} sueltos ({item.total_packages} paquetes)</span></div>)}</div>
         <ReservationEditor key={order.id+":"+orderLines.map(item=>item.reservedPackages).join(",")} orderId={order.id} items={orderLines} productNames={productNames} isAdmin={isAdmin} status={order.status}/>
-        <div className="order-card-foot"><span>Registrado: {new Date(order.created_at).toLocaleDateString("es-AR")}</span>{canCreate&&["received","review"].includes(order.status)&&<button className="inventory-action" type="button" disabled={loading} onClick={()=>confirmOrder(order.id)}>Confirmar pedido</button>}</div>
+        <div className="order-card-foot"><span>Registrado: {new Date(order.created_at).toLocaleDateString("es-AR")}</span>{canCreate&&["received","review"].includes(order.status)&&<button className="inventory-action" type="button" disabled={loading} onClick={()=>confirmOrder(order.id)}>Confirmar pedido</button>}{isAdmin&&["received","review","confirmed","waiting_production","preparing","ready"].includes(order.status)&&<button className="order-cancel" type="button" disabled={loading} onClick={()=>cancelOrder(order.id)}>Cancelar pedido</button>}</div>
       </article>;
     })}</div>
     {!orders.length&&<p className="inventory-footnote">Todavía no hay pedidos registrados.</p>}
