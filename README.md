@@ -3,7 +3,7 @@
 Repositorio exclusivo del proyecto Fábrica Donatto.
 
 ## Propósito
-Documentar y diseñar el sistema integral de gestión operativa de la fábrica antes de seleccionar tecnologías o comenzar la implementación.
+Construir el sistema integral de gestión operativa de Fábrica Donatto, manteniendo la documentación aprobada como fuente de verdad y separando la implementación de la rama principal hasta su revisión.
 
 ## Fuente de verdad
 - [Contexto y reglas del proyecto](docs/00-contexto-y-reglas.md)
