@@ -1,4 +1,4 @@
--- Ejecutar después de aplicar 0001, 0002 y 0003 en un proyecto Supabase de prueba.
+-- Ejecutar después de aplicar 0001, 0002, 0003 y 0004 en un proyecto Supabase de prueba.
 -- Verificaciones estructurales; no reemplaza pruebas funcionales con usuarios por rol.
 do $$
 declare
