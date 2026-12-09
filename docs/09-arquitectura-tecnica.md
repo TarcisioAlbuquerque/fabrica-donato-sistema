@@ -47,7 +47,7 @@ La existencia física se mantiene en cajas cerradas y paquetes sueltos. La canti
 
 ## Límites de esta primera entrega
 
-La rama contiene una interfaz inicial, configuración Next.js/Supabase y una migración SQL de estructura y catálogo aprobado. **Todavía no es un sistema listo para producción**: faltan políticas RLS por rol, funciones transaccionales de inventario/pedidos/cierre de jornada, autenticación completa, pantallas conectadas a datos, pruebas automatizadas, carga de recetas completas, inventario inicial, integración OTP, WhatsApp, impresión y despliegue.
+La rama contiene una interfaz inicial, configuración Next.js/Supabase, acceso administrativo con sesión validada, políticas RLS por rol, funciones transaccionales iniciales de inventario, libro de movimientos inmutable, auditoría automática y verificaciones estructurales SQL. **Todavía no es un sistema listo para producción**: faltan ejecutar build y pruebas en CI, probar RLS con usuarios reales de cada rol, flujos transaccionales de pedidos/reservas/cierre de jornada, pantallas conectadas a datos, carga de recetas completas, inventario inicial, integración OTP cliente, WhatsApp, impresión, respaldos y despliegue.
 
 No introducir datos de clientes, usuarios ni existencias ficticias. No exponer el sistema públicamente antes de completar autenticación y políticas RLS.
 
