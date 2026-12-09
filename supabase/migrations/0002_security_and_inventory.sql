@@ -121,6 +121,18 @@ begin
     raise exception 'El movimiento no cuadra con cajas y paquetes sueltos.';
   end if;
 
+  if p_movement_type = 'opening_balance' then
+    if p_packages_delta < 0 or p_reserved_delta <> 0 then
+      raise exception 'El saldo inicial debe ser positivo y no reservado.';
+    end if;
+    if exists (select 1 from public.inventory_movements m where m.product_id = p_product_id and m.movement_type = 'opening_balance') then
+      raise exception 'El saldo inicial ya fue registrado para este producto.';
+    end if;
+  end if;
+  if p_movement_type = 'physical_exit' and p_reserved_delta < p_packages_delta then
+    raise exception 'No se puede liberar más reserva que unidades retiradas.';
+  end if;
+
   if p_movement_type = 'reservation' and (p_packages_delta <> 0 or p_boxes_delta <> 0 or p_loose_delta <> 0 or p_reserved_delta <= 0) then
     raise exception 'Reserva inválida.';
   elsif p_movement_type = 'reservation_release' and (p_packages_delta <> 0 or p_boxes_delta <> 0 or p_loose_delta <> 0 or p_reserved_delta >= 0) then
@@ -195,20 +207,26 @@ with check (public.has_any_role(array['admin']));
 create policy products_staff_read on public.products
 for select to authenticated
 using (public.has_any_role(array['admin','sales','inventory','production','preparation','distribution']));
+create policy products_admin_insert on public.products
+for insert to authenticated with check (public.has_any_role(array['admin']));
 create policy products_admin_write on public.products
-for all to authenticated
+for update to authenticated
 using (public.has_any_role(array['admin']))
 with check (public.has_any_role(array['admin']));
 
-create policy customers_staff_all on public.customers
-for all to authenticated
-using (public.has_any_role(array['admin','sales','inventory','preparation','distribution']))
-with check (public.has_any_role(array['admin','sales','inventory','preparation','distribution']));
+create policy customers_staff_read on public.customers
+for select to authenticated using (public.has_any_role(array['admin','sales','preparation','distribution']));
+create policy customers_staff_insert on public.customers
+for insert to authenticated with check (public.has_any_role(array['admin','sales']));
+create policy customers_staff_update on public.customers
+for update to authenticated using (public.has_any_role(array['admin','sales'])) with check (public.has_any_role(array['admin','sales']));
 
-create policy addresses_staff_all on public.customer_addresses
-for all to authenticated
-using (public.has_any_role(array['admin','sales','preparation','distribution']))
-with check (public.has_any_role(array['admin','sales','preparation','distribution']));
+create policy addresses_staff_read on public.customer_addresses
+for select to authenticated using (public.has_any_role(array['admin','sales','preparation','distribution']));
+create policy addresses_staff_insert on public.customer_addresses
+for insert to authenticated with check (public.has_any_role(array['admin','sales']));
+create policy addresses_staff_update on public.customer_addresses
+for update to authenticated using (public.has_any_role(array['admin','sales'])) with check (public.has_any_role(array['admin','sales']));
 
 create policy inventory_balances_staff_read on public.inventory_balances
 for select to authenticated
@@ -218,15 +236,19 @@ create policy inventory_movements_staff_read on public.inventory_movements
 for select to authenticated
 using (public.has_any_role(array['admin','inventory','production','preparation','distribution']));
 
-create policy orders_staff_all on public.orders
-for all to authenticated
-using (public.has_any_role(array['admin','sales','preparation','distribution']))
-with check (public.has_any_role(array['admin','sales','preparation','distribution']));
+create policy orders_staff_read on public.orders
+for select to authenticated using (public.has_any_role(array['admin','sales','preparation','distribution']));
+create policy orders_staff_insert on public.orders
+for insert to authenticated with check (public.has_any_role(array['admin','sales']));
+create policy orders_staff_update on public.orders
+for update to authenticated using (public.has_any_role(array['admin','sales','preparation','distribution'])) with check (public.has_any_role(array['admin','sales','preparation','distribution']));
 
-create policy order_items_staff_all on public.order_items
-for all to authenticated
-using (public.has_any_role(array['admin','sales','preparation','distribution']))
-with check (public.has_any_role(array['admin','sales','preparation','distribution']));
+create policy order_items_staff_read on public.order_items
+for select to authenticated using (public.has_any_role(array['admin','sales','preparation','distribution']));
+create policy order_items_staff_insert on public.order_items
+for insert to authenticated with check (public.has_any_role(array['admin','sales']));
+create policy order_items_staff_update on public.order_items
+for update to authenticated using (public.has_any_role(array['admin','sales'])) with check (public.has_any_role(array['admin','sales']));
 
 create policy order_events_staff_read on public.order_events
 for select to authenticated
@@ -240,8 +262,10 @@ create policy production_days_staff_read on public.production_days
 for select to authenticated
 using (public.has_any_role(array['admin','production','inventory']));
 
+create policy production_days_staff_insert on public.production_days
+for insert to authenticated with check (public.has_any_role(array['admin','production']));
 create policy production_days_staff_write on public.production_days
-for all to authenticated
+for update to authenticated
 using (public.has_any_role(array['admin','production']))
 with check (public.has_any_role(array['admin','production']));
 
@@ -249,8 +273,10 @@ create policy production_items_staff_read on public.production_items
 for select to authenticated
 using (public.has_any_role(array['admin','production','inventory']));
 
+create policy production_items_staff_insert on public.production_items
+for insert to authenticated with check (public.has_any_role(array['admin','production']));
 create policy production_items_staff_write on public.production_items
-for all to authenticated
+for update to authenticated
 using (public.has_any_role(array['admin','production']))
 with check (public.has_any_role(array['admin','production']));
 
@@ -258,8 +284,10 @@ create policy raw_materials_staff_read on public.raw_materials
 for select to authenticated
 using (public.has_any_role(array['admin','inventory','production']));
 
+create policy raw_materials_staff_insert on public.raw_materials
+for insert to authenticated with check (public.has_any_role(array['admin','inventory']));
 create policy raw_materials_staff_write on public.raw_materials
-for all to authenticated
+for update to authenticated
 using (public.has_any_role(array['admin','inventory']))
 with check (public.has_any_role(array['admin','inventory']));
 
@@ -267,8 +295,10 @@ create policy recipes_staff_read on public.recipes
 for select to authenticated
 using (public.has_any_role(array['admin','production','inventory']));
 
+create policy recipes_admin_insert on public.recipes
+for insert to authenticated with check (public.has_any_role(array['admin']));
 create policy recipes_admin_write on public.recipes
-for all to authenticated
+for update to authenticated
 using (public.has_any_role(array['admin']))
 with check (public.has_any_role(array['admin']));
 
@@ -276,8 +306,10 @@ create policy recipe_items_staff_read on public.recipe_items
 for select to authenticated
 using (public.has_any_role(array['admin','production','inventory']));
 
+create policy recipe_items_admin_insert on public.recipe_items
+for insert to authenticated with check (public.has_any_role(array['admin']));
 create policy recipe_items_admin_write on public.recipe_items
-for all to authenticated
+for update to authenticated
 using (public.has_any_role(array['admin']))
 with check (public.has_any_role(array['admin']));
 
