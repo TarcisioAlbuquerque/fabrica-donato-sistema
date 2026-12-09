@@ -6,7 +6,7 @@ declare
   tables text[] := array[
     'profiles','products','customers','customer_addresses','inventory_balances',
     'inventory_movements','orders','order_items','order_events','production_days',
-    'production_items','raw_materials','recipes','recipe_items','audit_log'
+    'production_items','raw_materials','recipes','recipe_items','audit_log','order_item_reservations'
   ];
 begin
   foreach t in array tables loop
@@ -31,6 +31,12 @@ begin
     raise exception 'Falta la auditoría automática de pedidos.';
   end if;
 
+  if to_regprocedure('public.create_internal_order(uuid,public.fulfillment_type,uuid,date,text,jsonb)') is null
+     or to_regprocedure('public.confirm_internal_order(uuid)') is null
+     or to_regprocedure('public.set_order_reservations(uuid,jsonb)') is null then
+    raise exception 'Faltan funciones transaccionales de pedidos.';
+  end if;
+
   if (select count(*) from pg_policies where schemaname = 'public') < 20 then
     raise exception 'No se encontraron todas las políticas RLS esperadas.';
   end if;
@@ -39,7 +45,7 @@ begin
     select 1 from pg_policies
     where schemaname = 'public'
       and tablename in ('profiles','customers','customer_addresses','orders','order_items',
-                        'inventory_balances','inventory_movements','audit_log')
+                        'inventory_balances','inventory_movements','audit_log','order_item_reservations')
       and cmd = 'DELETE'
   ) then
     raise exception 'Una tabla operativa sensible permite borrado directo.';
