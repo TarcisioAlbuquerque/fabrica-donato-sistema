@@ -12,6 +12,7 @@
 - Los permisos se verifican en PostgreSQL, no solo ocultando botones o pantallas.
 - El catálogo interno de grisines no se expone al portal de clientes. El portal y sus reglas de autorización se implementarán por separado.
 - Las escrituras directas al saldo y al libro de movimientos están revocadas para usuarios autenticados; el cambio de stock se hace mediante una función transaccional.
+- La recepción de pedidos, confirmación comercial y asignación/reasignación administrativa de reservas se ejecutan mediante RPC validadas; no se permite escribir directamente pedidos ni sus eventos.
 - El movimiento de inventario y el saldo se actualizan en una única transacción con bloqueo de fila.
 - No se permite que el stock físico ni las reservas queden negativos, ni que las reservas superen el stock físico.
 - Apertura de caja transforma cajas cerradas en paquetes sueltos sin cambiar el total de unidades.
@@ -65,7 +66,7 @@ Este procedimiento requiere una persona con acceso administrativo al proyecto Su
 ## Límites conocidos
 
 - El acceso cliente por teléfono/OTP aún no está habilitado.
-- No están implementadas todavía las funciones de pedido, reserva, entrega, devolución ni cierre atómico de producción.
+- La recepción/confirmación de pedidos y asignación administrativa de reservas ya tienen funciones iniciales; siguen pendientes cancelación y liberación de reservas, preparación, salida/entrega, devolución y cierre atómico de producción.
 - La función de inventario es una primera primitiva; cada flujo debe invocarla con deltas correctos y validaciones de negocio.
 - No se han ejecutado pruebas SQL ni una compilación de la aplicación en este entorno.
 - Política de backups, restauración, retención de datos, monitoreo y respuesta a incidentes sigue pendiente de configuración.
