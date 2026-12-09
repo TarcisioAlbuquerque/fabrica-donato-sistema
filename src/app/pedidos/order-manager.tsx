@@ -8,11 +8,45 @@ type Customer={id:string;first_name:string;last_name:string;business_name:string
 type Address={id:string;customer_id:string;label:string|null;address:string;locality:string};
 type Product={id:string;line:"talitas"|"grisines";flavor:string;package_weight_g:number;units_per_box:number;is_active:boolean};
 type Order={id:string;order_number:number;customer_id:string;status:string;fulfillment:"delivery"|"pickup";requested_date:string|null;confirmed_date:string|null;created_at:string};
-type Props={orders:Order[];customers:Customer[];addresses:Address[];products:Product[];canCreate:boolean};
+type OrderItem={id:string;order_id:string;product_id:string;boxes:number;units_per_box_snapshot:number;loose_packages:number;total_packages:number};
+type Reservation={order_item_id:string;reserved_packages:number};
+type Props={orders:Order[];customers:Customer[];addresses:Address[];products:Product[];orderItems:OrderItem[];reservations:Reservation[];canCreate:boolean;isAdmin:boolean};
 type Item={productId:string;boxes:string;loose:string};
 const statusLabels:Record<string,string>={received:"Recibido",review:"En revisión",confirmed:"Confirmado",waiting_production:"Esperando producción",preparing:"En preparación",ready:"Listo",pending_delivery:"Pendiente de entrega",partially_delivered:"Entrega parcial",delivered:"Entregado",cancelled:"Cancelado"};
 
-export default function OrderManager({orders,customers,addresses,products,canCreate}:Props){
+function ReservationEditor({orderId,items,productNames,isAdmin,status}:{orderId:string;items:OrderItem[];productNames:Map<string,string>;isAdmin:boolean;status:string}){
+  const router=useRouter();
+  const [values,setValues]=useState<Record<string,string>>(()=>Object.fromEntries(items.map(item=>[item.id,String(item.reservedPackages)])));
+  const [error,setError]=useState("");const [success,setSuccess]=useState("");const [loading,setLoading]=useState(false);
+  const editable=isAdmin&&["confirmed","waiting_production"].includes(status);
+  const total=items.reduce((sum,item)=>sum+item.total_packages,0);
+  const reserved=items.reduce((sum,item)=>sum+item.reservedPackages,0);
+  if(!items.length)return null;
+
+  async function save(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();setError("");setSuccess("");
+    const allocations=items.map(item=>({order_item_id:item.id,reserved_packages:Number(values[item.id])}));
+    if(allocations.some((item,index)=>!Number.isInteger(item.reserved_packages)||item.reserved_packages<0||item.reserved_packages>items[index].total_packages)){
+      setError("Cada reserva debe ser un número entero entre cero y la cantidad solicitada.");return;
+    }
+    setLoading(true);const supabase=createClient();
+    const {error:rpcError}=await supabase.rpc("set_order_reservations",{p_order_id:orderId,p_allocations:allocations});
+    setLoading(false);
+    if(rpcError){setError("No se pudieron actualizar las reservas. Revisá el stock disponible y las cantidades.");return;}
+    setSuccess("Reservas actualizadas.");router.refresh();
+  }
+
+  return <section className="reservation-panel">
+    <div className="reservation-heading"><strong>Asignación de reservas</strong><span>{reserved.toLocaleString("es-AR")} / {total.toLocaleString("es-AR")} paquetes</span></div>
+    {editable?<form onSubmit={save}>
+      {items.map(item=><label className="reservation-line" key={item.id}><span>{productNames.get(item.product_id)||"Producto"}<small>Solicitados: {item.total_packages.toLocaleString("es-AR")}</small></span><input type="number" min="0" max={item.total_packages} step="1" value={values[item.id]??"0"} onChange={event=>setValues(current=>({...current,[item.id]:event.target.value}))}/></label>)}
+      {error&&<p className="inventory-error" role="alert">{error}</p>}{success&&<p className="inventory-success" role="status">{success}</p>}
+      <button className="inventory-submit" type="submit" disabled={loading}>{loading?"Guardando…":"Guardar reservas"}</button>
+    </form>:<div className="reservation-readonly">{items.map(item=><p key={item.id}>{productNames.get(item.product_id)||"Producto"}: {item.reservedPackages} / {item.total_packages} reservados</p>)}</div>}
+  </section>;
+}
+
+export default function OrderManager({orders,customers,addresses,products,orderItems,reservations,canCreate,isAdmin}:Props){
   const router=useRouter();
   const [showForm,setShowForm]=useState(false);
   const [customerId,setCustomerId]=useState("");
@@ -21,13 +55,15 @@ export default function OrderManager({orders,customers,addresses,products,canCre
   const [requestedDate,setRequestedDate]=useState("");
   const [customerNote,setCustomerNote]=useState("");
   const [items,setItems]=useState<Item[]>([{productId:"",boxes:"0",loose:"0"}]);
-  const [error,setError]=useState("");
-  const [success,setSuccess]=useState("");
-  const [loading,setLoading]=useState(false);
+  const [error,setError]=useState("");const [success,setSuccess]=useState("");const [loading,setLoading]=useState(false);
   const customer=customers.find(item=>item.id===customerId);
   const customerAddresses=useMemo(()=>addresses.filter(item=>item.customer_id===customerId),[addresses,customerId]);
-  const availableProducts=products.filter(item=>item.line==="talitas"||customer?.grisines_authorized);
-  const customerName=(id:string)=>{const c=customers.find(item=>item.id===id);return c?(c.business_name||c.first_name+" "+c.last_name):"Cliente";};
+  const availableProducts=products.filter(item=>item.is_active&&(item.line==="talitas"||customer?.grisines_authorized));
+  const customerName=(id:string)=>{const c=customers.find(item=>item.id===id);return c?(c.business_name||c.first_name+" "+c.last_name):"Cliente"};
+  const productNames=new Map(products.map(product=>[product.id,product.flavor+" · "+(product.line==="talitas"?"Talitas":"Grisines")]));
+  const reservationsByItem=new Map(reservations.map(item=>[item.order_item_id,item.reserved_packages]));
+  const itemsByOrder=new Map<string,OrderItem[]>();
+  for(const item of orderItems){const current=itemsByOrder.get(item.order_id)||[];current.push({...item,reservedPackages:reservationsByItem.get(item.id)||0} as OrderItem & {reservedPackages:number});itemsByOrder.set(item.order_id,current);}
 
   function updateItem(index:number,field:keyof Item,value:string){setItems(current=>current.map((item,i)=>i===index?{...item,[field]:value}:item));}
   function addItem(){setItems(current=>[...current,{productId:"",boxes:"0",loose:"0"}]);}
@@ -40,8 +76,7 @@ export default function OrderManager({orders,customers,addresses,products,canCre
     const payload=items.map(item=>({product_id:item.productId,boxes:Number(item.boxes),loose_packages:Number(item.loose)}));
     if(payload.some(item=>!item.product_id||!Number.isInteger(item.boxes)||!Number.isInteger(item.loose_packages)||item.boxes<0||item.loose_packages<0||(item.boxes===0&&item.loose_packages===0))){setError("Completá cada producto con una cantidad válida de cajas o paquetes sueltos.");return;}
     if(new Set(payload.map(item=>item.product_id)).size!==payload.length){setError("No repitas productos; consolidá las cantidades en un solo renglón.");return;}
-    setLoading(true);
-    const supabase=createClient();
+    setLoading(true);const supabase=createClient();
     const {error:rpcError}=await supabase.rpc("create_internal_order",{p_customer_id:customerId,p_fulfillment:fulfillment,p_address_id:fulfillment==="delivery"?addressId:null,p_requested_date:requestedDate||null,p_customer_note:customerNote.trim()||null,p_items:payload});
     setLoading(false);
     if(rpcError){setError(rpcError.code==="42501"?"El cliente no tiene autorización para uno de los productos o tu perfil no puede registrar pedidos.":"No se pudo registrar el pedido. Revisá el cliente, la dirección y las cantidades.");return;}
@@ -49,12 +84,11 @@ export default function OrderManager({orders,customers,addresses,products,canCre
   }
 
   async function confirmOrder(orderId:string){
-    setLoading(true);setError("");setSuccess("");
-    const supabase=createClient();
+    setLoading(true);setError("");setSuccess("");const supabase=createClient();
     const {error:rpcError}=await supabase.rpc("confirm_internal_order",{p_order_id:orderId});
     setLoading(false);
     if(rpcError){setError("No se pudo confirmar el pedido. Verificá que siga en estado Recibido o En revisión.");return;}
-    setSuccess("Pedido confirmado. La asignación de reservas queda a cargo de Administración.");router.refresh();
+    setSuccess("Pedido confirmado. Administración debe asignar las reservas.");router.refresh();
   }
 
   return <section className="order-content">
@@ -77,10 +111,15 @@ export default function OrderManager({orders,customers,addresses,products,canCre
       <label className="order-note">Observaciones del cliente<textarea value={customerNote} onChange={e=>setCustomerNote(e.target.value)} maxLength={1000}/></label>
       <div className="order-form-actions"><button type="button" className="inventory-cancel" onClick={()=>setShowForm(false)}>Cancelar</button><button className="inventory-submit" type="submit" disabled={loading}>{loading?"Registrando…":"Registrar pedido"}</button></div>
     </form>}
-    <div className="order-list">{orders.map(order=><article className="order-card" key={order.id}>
-      <div className="order-card-main"><div><span className="eyebrow">PEDIDO Nº {order.order_number}</span><h2>{customerName(order.customer_id)}</h2><p>{order.fulfillment==="delivery"?"Entrega":"Retiro en fábrica"} · {order.requested_date?"Solicitado: "+order.requested_date.split("-").reverse().join("/"):"Fecha a coordinar"}</p></div><span className={"inventory-status "+(["delivered","ready"].includes(order.status)?"known":"pending")}>{statusLabels[order.status]||order.status}</span></div>
-      <div className="order-card-foot"><span>Registrado: {new Date(order.created_at).toLocaleDateString("es-AR")}</span>{canCreate&&["received","review"].includes(order.status)&&<button className="inventory-action" type="button" disabled={loading} onClick={()=>confirmOrder(order.id)}>Confirmar pedido</button>}</div>
-    </article>)}</div>
+    <div className="order-list">{orders.map(order=>{
+      const orderLines=(itemsByOrder.get(order.id)||[]) as (OrderItem & {reservedPackages:number})[];
+      return <article className="order-card" key={order.id}>
+        <div className="order-card-main"><div><span className="eyebrow">PEDIDO Nº {order.order_number}</span><h2>{customerName(order.customer_id)}</h2><p>{order.fulfillment==="delivery"?"Entrega":"Retiro en fábrica"} · {order.requested_date?"Solicitado: "+order.requested_date.split("-").reverse().join("/"):"Fecha a coordinar"}</p></div><span className={"inventory-status "+(["delivered","ready"].includes(order.status)?"known":"pending")}>{statusLabels[order.status]||order.status}</span></div>
+        <div className="order-item-list">{orderLines.map(item=><div key={item.id}><span>{productNames.get(item.product_id)||"Producto"}</span><span>{item.boxes} cajas + {item.loose_packages} sueltos ({item.total_packages} paquetes)</span></div>)}</div>
+        <ReservationEditor key={order.id+":"+orderLines.map(item=>item.reservedPackages).join(",")} orderId={order.id} items={orderLines} productNames={productNames} isAdmin={isAdmin} status={order.status}/>
+        <div className="order-card-foot"><span>Registrado: {new Date(order.created_at).toLocaleDateString("es-AR")}</span>{canCreate&&["received","review"].includes(order.status)&&<button className="inventory-action" type="button" disabled={loading} onClick={()=>confirmOrder(order.id)}>Confirmar pedido</button>}</div>
+      </article>;
+    })}</div>
     {!orders.length&&<p className="inventory-footnote">Todavía no hay pedidos registrados.</p>}
   </section>;
 }
