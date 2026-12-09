@@ -40,7 +40,8 @@
 - [ ] Modificación administrativa de pedidos con historial y control de versión (P-05).
 - [x] Asignación y reasignación administrativa de reservas parciales con movimientos atómicos.
 - [x] Panel administrativo para asignar cantidades reservadas por producto.
-- [ ] Liberación de reservas al cancelar pedidos y pruebas de concurrencia.
+- [x] Cancelación administrativa con liberación atómica de reservas; bloquear cancelación de pedidos que ya salieron de fábrica.
+- [ ] Pruebas de concurrencia y recorrido completo de cancelación con devolución física.
 - [ ] Bloqueo de preparación hasta disponibilidad completa (D-045).
 - [ ] Estados internos y estados cliente separados; validar mapeo de D-055.
 - [ ] Etiquetas generadas para revisión e impresión manual.
