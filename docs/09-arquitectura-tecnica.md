@@ -58,7 +58,9 @@ No introducir datos de clientes, usuarios ni existencias ficticias. No exponer e
 3. Copiar `.env.example` a `.env.local` y completar URL y clave pública del proyecto.
 4. Aplicar `supabase/migrations/0001_initial_schema.sql` desde Supabase SQL Editor o Supabase CLI.
 5. Ejecutar `npm run dev`.
-6. Antes de cargar datos reales, implementar y verificar las políticas RLS y crear el primer usuario administrador mediante un procedimiento seguro.
+6. Aplicar las migraciones `0002_security_and_inventory.sql` y `0003_audit_triggers.sql`; ejecutar `supabase/tests/security_smoke.sql`.
+7. Crear el primer usuario administrador mediante el procedimiento seguro de `11-seguridad-y-acceso.md`.
+8. Completar pruebas funcionales por rol y restauración de backups antes de cargar datos reales.
 
 ## Variables
 
