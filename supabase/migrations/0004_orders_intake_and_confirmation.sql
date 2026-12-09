@@ -26,11 +26,11 @@ declare
   v_line public.product_line;
 begin
   v_role := public.current_app_role();
-  if v_role not in ('admin','sales') then
+  if coalesce(v_role,'') not in ('admin','sales') then
     raise exception 'Solo Administración/Ventas puede registrar pedidos.' using errcode = '42501';
   end if;
 
-  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
+  if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
     raise exception 'El pedido debe contener al menos un producto.';
   end if;
 
@@ -124,6 +124,10 @@ begin
   where c.id = v_order.customer_id and c.is_active = true
   for share;
   if not found then raise exception 'El cliente está inactivo.'; end if;
+
+  if not exists (select 1 from public.order_items oi where oi.order_id = p_order_id) then
+    raise exception 'No se puede confirmar un pedido sin productos.';
+  end if;
 
   for v_item in
     select oi.product_id,oi.total_packages,p.line,p.is_active
