@@ -26,8 +26,15 @@
 - [ ] Configuración de mínimos y alertas.
 - [ ] Pruebas: cajas/sueltos, reservas, salida parcial, cancelación y devolución.
 
+## Entrega 2.5 — Clientes
+- [x] Consulta y alta inicial de clientes.
+- [x] Alta de múltiples direcciones.
+- [x] Permiso de grisines concedido/retirado solo por Administración y validado en base de datos.
+- [ ] Edición completa, inactivación administrativa y vinculación segura con cuentas OTP.
+
 ## Entrega 3 — Pedidos
 - [x] Alta interna de pedidos con validación de cliente, dirección, catálogo, equivalencia de caja y autorización de grisines.
+- [x] Pantalla inicial de pedidos, consulta de renglones y estados.
 - [x] Pantalla inicial de pedidos con detalle de renglones y confirmación comercial.
 - [x] Confirmación comercial separada de la reserva física.
 - [ ] Modificación administrativa de pedidos con historial y control de versión (P-05).
