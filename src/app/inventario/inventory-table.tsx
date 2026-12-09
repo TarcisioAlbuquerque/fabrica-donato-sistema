@@ -30,7 +30,7 @@ export default function InventoryTable({ products, balances, canAdjust }: Props)
       setError("Ingresá cantidades enteras y un motivo.");
       return;
     }
-    let movementType = selectedBalance ? "count_adjustment" : "opening_balance";
+    let movementType: "count_adjustment" | "opening_balance" | "box_opening" = selectedBalance ? "count_adjustment" : "opening_balance";
     if (!selectedBalance && (boxesDelta < 0 || looseDelta < 0)) {
       setError("El conteo inicial no puede ser negativo.");
       return;
