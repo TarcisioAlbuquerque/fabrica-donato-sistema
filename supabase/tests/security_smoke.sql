@@ -1,4 +1,4 @@
--- Ejecutar después de aplicar 0001, 0002, 0003 y 0004 en un proyecto Supabase de prueba.
+-- Ejecutar después de aplicar 0001 a 0005 en un proyecto Supabase de prueba.
 -- Verificaciones estructurales; no reemplaza pruebas funcionales con usuarios por rol.
 do $$
 declare
@@ -29,6 +29,10 @@ begin
 
   if not exists (select 1 from pg_trigger where tgname = 'audit_orders' and not tgisinternal) then
     raise exception 'Falta la auditoría automática de pedidos.';
+  end if;
+
+  if not exists (select 1 from pg_trigger where tgname = 'customers_grisines_permission_admin' and not tgisinternal) then
+    raise exception 'Falta la protección de autorización de grisines.';
   end if;
 
   if to_regprocedure('public.create_internal_order(uuid,public.fulfillment_type,uuid,date,text,jsonb)') is null
