@@ -31,8 +31,18 @@ begin
     raise exception 'Falta la auditoría automática de pedidos.';
   end if;
 
-  if (select count(*) from pg_policies where schemaname = 'public') < 15 then
+  if (select count(*) from pg_policies where schemaname = 'public') < 20 then
     raise exception 'No se encontraron todas las políticas RLS esperadas.';
+  end if;
+
+  if exists (
+    select 1 from pg_policies
+    where schemaname = 'public'
+      and tablename in ('profiles','customers','customer_addresses','orders','order_items',
+                        'inventory_balances','inventory_movements','audit_log')
+      and cmd = 'DELETE'
+  ) then
+    raise exception 'Una tabla operativa sensible permite borrado directo.';
   end if;
 end;
 $$;
