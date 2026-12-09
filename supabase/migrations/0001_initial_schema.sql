@@ -191,9 +191,10 @@ create index orders_customer_idx on public.orders(customer_id, created_at desc);
 create index movements_product_created_idx on public.inventory_movements(product_id, created_at desc);
 create index production_date_idx on public.production_days(production_date desc);
 
--- Catálogo aprobado. Solo se cargan sabores de talitas confirmados. El catálogo de grisines queda pendiente de validación. No se insertan clientes, usuarios ni existencias ficticias.
+-- Catálogo aprobado según el relevamiento: 14 sabores de talitas y 7 de grisines. No se insertan clientes, usuarios ni existencias ficticias.
 insert into public.products(line, flavor, package_weight_g, units_per_box) values
-('talitas','Queso',160,50),('talitas','Orégano',160,50),('talitas','Original',160,50),('talitas','Calabaza',160,50),('talitas','Mix de semillas',160,60),('talitas','Sésamo',160,50),('talitas','Chía',160,50),('talitas','Lino',160,50),('talitas','Salvado',160,50),('talitas','Pizza',160,50),('talitas','Original sin sal',160,50),('talitas','Salvado sin sal',160,50),('talitas','Cebolla',160,50),('talitas','Jamón',160,50);
+('talitas','Queso',160,50),('talitas','Orégano',160,50),('talitas','Original',160,50),('talitas','Calabaza',160,50),('talitas','Mix de semillas',160,60),('talitas','Sésamo',160,50),('talitas','Chía',160,50),('talitas','Lino',160,50),('talitas','Salvado',160,50),('talitas','Pizza',160,50),('talitas','Original sin sal',160,50),('talitas','Salvado sin sal',160,50),('talitas','Cebolla',160,50),('talitas','Jamón',160,50),
+('grisines','Queso',140,55),('grisines','Jamón',140,55),('grisines','Cebolla',140,55),('grisines','Mix de semillas',140,60),('grisines','Original',140,55),('grisines','Pizza',140,55),('grisines','Orégano',140,55);
 
 -- RLS se activa desde el primer esquema. Las políticas de acceso se agregan
 -- junto con la autenticación y los permisos por rol antes de exponer la app.
