@@ -10,17 +10,17 @@
 - [ ] Configurar proyecto Supabase dedicado.
 
 ## Entrega 1 — Seguridad y acceso
-- [ ] Definir permisos granulares por rol y usuario.
-- [ ] Implementar políticas RLS explícitas para cada tabla.
-- [ ] Implementar middleware/sesión y flujo de acceso administrativo.
-- [ ] Crear bootstrap seguro del primer administrador.
-- [ ] Pruebas de aislamiento de datos y autorización de grisines.
+- [x] Definir permisos iniciales por rol funcional (personalización granular pendiente).
+- [x] Implementar políticas RLS explícitas para cada tabla.
+- [x] Implementar middleware, validación de sesión y acceso administrativo con contraseña.
+- [x] Documentar alta segura del primer administrador desde Supabase Dashboard/SQL Editor.
+- [ ] Ejecutar pruebas de aislamiento por rol y autorización de grisines (prueba estructural SQL creada; falta ejecutarla y completar pruebas funcionales).
 - [ ] No habilitar acceso cliente hasta aprobar OTP y controles de sesión.
 
 ## Entrega 2 — Inventario terminado
-- [ ] Funciones transaccionales para movimientos, apertura de cajas, reservas y salidas.
+- [x] Implementar primitiva transaccional de movimientos y apertura de cajas; [ ] completar flujos de reserva, salida y devolución conectados a pedidos.
 - [ ] Conciliación física con protección frente a movimientos concurrentes.
-- [ ] Descartes, devoluciones, ajustes y auditoría.
+- [ ] Completar flujos de descartes/devoluciones/ajustes; [x] agregar auditoría automática e inmutabilidad del libro mayor.
 - [ ] Configuración de mínimos y alertas.
 - [ ] Pruebas: cajas/sueltos, reservas, salida parcial, cancelación y devolución.
 
