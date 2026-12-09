@@ -25,9 +25,11 @@
 - [ ] Pruebas: cajas/sueltos, reservas, salida parcial, cancelación y devolución.
 
 ## Entrega 3 — Pedidos
-- [ ] Alta y revisión de pedidos.
-- [ ] Modificación administrativa con historial y control de versión.
-- [ ] Asignación manual/reasignación de reservas.
+- [x] Alta interna de pedidos con validación de cliente, dirección, catálogo, equivalencia de caja y autorización de grisines.
+- [x] Confirmación comercial separada de la reserva física.
+- [ ] Modificación administrativa de pedidos con historial y control de versión (P-05).
+- [x] Asignación y reasignación administrativa de reservas parciales con movimientos atómicos.
+- [ ] Liberación de reservas al cancelar pedidos y pruebas de concurrencia.
 - [ ] Bloqueo de preparación hasta disponibilidad completa (D-045).
 - [ ] Estados internos y estados cliente separados; validar mapeo de D-055.
 - [ ] Etiquetas generadas para revisión e impresión manual.
