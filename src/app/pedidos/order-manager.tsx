@@ -10,11 +10,12 @@ type Product={id:string;line:"talitas"|"grisines";flavor:string;package_weight_g
 type Order={id:string;order_number:number;customer_id:string;status:string;fulfillment:"delivery"|"pickup";requested_date:string|null;confirmed_date:string|null;created_at:string};
 type OrderItem={id:string;order_id:string;product_id:string;boxes:number;units_per_box_snapshot:number;loose_packages:number;total_packages:number};
 type Reservation={order_item_id:string;reserved_packages:number};
+type OrderItemWithReservation=OrderItem & {reservedPackages:number};
 type Props={orders:Order[];customers:Customer[];addresses:Address[];products:Product[];orderItems:OrderItem[];reservations:Reservation[];canCreate:boolean;isAdmin:boolean};
 type Item={productId:string;boxes:string;loose:string};
 const statusLabels:Record<string,string>={received:"Recibido",review:"En revisión",confirmed:"Confirmado",waiting_production:"Esperando producción",preparing:"En preparación",ready:"Listo",pending_delivery:"Pendiente de entrega",partially_delivered:"Entrega parcial",delivered:"Entregado",cancelled:"Cancelado"};
 
-function ReservationEditor({orderId,items,productNames,isAdmin,status}:{orderId:string;items:OrderItem[];productNames:Map<string,string>;isAdmin:boolean;status:string}){
+function ReservationEditor({orderId,items,productNames,isAdmin,status}:{orderId:string;items:OrderItemWithReservation[];productNames:Map<string,string>;isAdmin:boolean;status:string}){
   const router=useRouter();
   const [values,setValues]=useState<Record<string,string>>(()=>Object.fromEntries(items.map(item=>[item.id,String(item.reservedPackages)])));
   const [error,setError]=useState("");const [success,setSuccess]=useState("");const [loading,setLoading]=useState(false);
@@ -62,8 +63,8 @@ export default function OrderManager({orders,customers,addresses,products,orderI
   const customerName=(id:string)=>{const c=customers.find(item=>item.id===id);return c?(c.business_name||c.first_name+" "+c.last_name):"Cliente"};
   const productNames=new Map(products.map(product=>[product.id,product.flavor+" · "+(product.line==="talitas"?"Talitas":"Grisines")]));
   const reservationsByItem=new Map(reservations.map(item=>[item.order_item_id,item.reserved_packages]));
-  const itemsByOrder=new Map<string,OrderItem[]>();
-  for(const item of orderItems){const current=itemsByOrder.get(item.order_id)||[];current.push({...item,reservedPackages:reservationsByItem.get(item.id)||0} as OrderItem & {reservedPackages:number});itemsByOrder.set(item.order_id,current);}
+  const itemsByOrder=new Map<string,OrderItemWithReservation[]>();
+  for(const item of orderItems){const current=itemsByOrder.get(item.order_id)||[];current.push({...item,reservedPackages:reservationsByItem.get(item.id)||0});itemsByOrder.set(item.order_id,current);}
 
   function updateItem(index:number,field:keyof Item,value:string){setItems(current=>current.map((item,i)=>i===index?{...item,[field]:value}:item));}
   function addItem(){setItems(current=>[...current,{productId:"",boxes:"0",loose:"0"}]);}
@@ -112,10 +113,10 @@ export default function OrderManager({orders,customers,addresses,products,orderI
       <div className="order-form-actions"><button type="button" className="inventory-cancel" onClick={()=>setShowForm(false)}>Cancelar</button><button className="inventory-submit" type="submit" disabled={loading}>{loading?"Registrando…":"Registrar pedido"}</button></div>
     </form>}
     <div className="order-list">{orders.map(order=>{
-      const orderLines=(itemsByOrder.get(order.id)||[]) as (OrderItem & {reservedPackages:number})[];
+      const orderLines=itemsByOrder.get(order.id)||[];
       return <article className="order-card" key={order.id}>
         <div className="order-card-main"><div><span className="eyebrow">PEDIDO Nº {order.order_number}</span><h2>{customerName(order.customer_id)}</h2><p>{order.fulfillment==="delivery"?"Entrega":"Retiro en fábrica"} · {order.requested_date?"Solicitado: "+order.requested_date.split("-").reverse().join("/"):"Fecha a coordinar"}</p></div><span className={"inventory-status "+(["delivered","ready"].includes(order.status)?"known":"pending")}>{statusLabels[order.status]||order.status}</span></div>
-        <div className="order-item-list">{orderLines.map(item=><div key={item.id}><span>{productNames.get(item.product_id)||"Producto"}</span><span>{item.boxes} cajas + {item.loose_packages} sueltos ({item.total_packages} paquetes)</span></div>)}</div>
+        <div className="order-item-list">{orderLines.map(item=><div key={item.id}><span>{productNames.get(item.product_id)||"Producto"}</span><span>{item.boxes} cajas de {item.units_per_box_snapshot} + {item.loose_packages} sueltos ({item.total_packages} paquetes)</span></div>)}</div>
         <ReservationEditor key={order.id+":"+orderLines.map(item=>item.reservedPackages).join(",")} orderId={order.id} items={orderLines} productNames={productNames} isAdmin={isAdmin} status={order.status}/>
         <div className="order-card-foot"><span>Registrado: {new Date(order.created_at).toLocaleDateString("es-AR")}</span>{canCreate&&["received","review"].includes(order.status)&&<button className="inventory-action" type="button" disabled={loading} onClick={()=>confirmOrder(order.id)}>Confirmar pedido</button>}</div>
       </article>;
