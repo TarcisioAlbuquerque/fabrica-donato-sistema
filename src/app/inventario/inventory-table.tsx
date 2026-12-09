@@ -42,7 +42,7 @@ export default function InventoryTable({ products, balances, canAdjust }: Props)
     const packagesDelta = boxesDelta * selectedProduct.units_per_box + looseDelta;
     if (selectedBalance && packagesDelta === 0) {
       if (boxesDelta === -1 && looseDelta === selectedProduct.units_per_box) movementType = "box_opening";
-      else { setError("Si el total no cambia, usá la opción de apertura de una caja completa."); return; }
+      else { setError("Para abrir una caja, ingresá -1 caja y el equivalente exacto de paquetes sueltos."); return; }
     }
     setLoading(true); setError(""); setSuccess("");
     const supabase = createClient();
@@ -87,7 +87,7 @@ export default function InventoryTable({ products, balances, canAdjust }: Props)
       })}</tbody>
     </table></div>
     {selectedProduct && <form className="inventory-adjust-form" onSubmit={submitAdjustment}>
-      <div><span className="eyebrow">{selectedBalance ? "AJUSTE DE CONTEO" : "SALDO INICIAL"}</span><h2>{selectedProduct.flavor}</h2><p>{selectedBalance ? "Ingresá la diferencia respecto del saldo registrado. Usá valores negativos para descontar." : "Ingresá el conteo físico inicial. No se aceptan cantidades negativas."}</p></div>
+      <div><span className="eyebrow">{selectedBalance ? "AJUSTE DE CONTEO" : "SALDO INICIAL"}</span><h2>{selectedProduct.flavor}</h2><p>{selectedBalance ? "Ingresá la diferencia respecto del saldo registrado. Usá valores negativos para descontar; para abrir una caja, ingresá -1 caja y su equivalente en paquetes sueltos." : "Ingresá el conteo físico inicial. No se aceptan cantidades negativas."}</p></div>
       <label>Cajas {selectedBalance ? "(+ / −)" : ""}<input type="number" step="1" value={boxes} onChange={event => setBoxes(event.target.value)} required /></label>
       <label>Paquetes sueltos {selectedBalance ? "(+ / −)" : ""}<input type="number" step="1" value={loose} onChange={event => setLoose(event.target.value)} required /></label>
       <label className="inventory-reason">Motivo<input value={reason} onChange={event => setReason(event.target.value)} minLength={3} maxLength={240} placeholder="Ej.: conteo físico de apertura" required /></label>
