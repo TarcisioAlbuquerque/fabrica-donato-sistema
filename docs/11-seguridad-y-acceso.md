@@ -10,7 +10,8 @@
 - Una cuenta autenticada necesita un perfil activo y un rol distinto de `pending`.
 - RLS activado y políticas explícitas por tabla.
 - Los permisos se verifican en PostgreSQL, no solo ocultando botones o pantallas.
-- El catálogo interno de grisines no se expone al portal de clientes. El portal y sus reglas de autorización se implementarán por separado.
+- El permiso de grisines solo puede concederlo o retirarlo Administración; el trigger de base de datos bloquea intentos de otros roles.
+- La creación interna de pedidos verifica la autorización de grisines en el servidor. El catálogo del portal de clientes se implementará por separado.
 - Las escrituras directas al saldo y al libro de movimientos están revocadas para usuarios autenticados; el cambio de stock se hace mediante una función transaccional.
 - La recepción de pedidos, confirmación comercial y asignación/reasignación administrativa de reservas se ejecutan mediante RPC validadas; no se permite escribir directamente pedidos ni sus eventos.
 - El movimiento de inventario y el saldo se actualizan en una única transacción con bloqueo de fila.
