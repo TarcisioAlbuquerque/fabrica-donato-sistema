@@ -28,9 +28,11 @@
 
 ## Entrega 3 — Pedidos
 - [x] Alta interna de pedidos con validación de cliente, dirección, catálogo, equivalencia de caja y autorización de grisines.
+- [x] Pantalla inicial de pedidos con detalle de renglones y confirmación comercial.
 - [x] Confirmación comercial separada de la reserva física.
 - [ ] Modificación administrativa de pedidos con historial y control de versión (P-05).
 - [x] Asignación y reasignación administrativa de reservas parciales con movimientos atómicos.
+- [x] Panel administrativo para asignar cantidades reservadas por producto.
 - [ ] Liberación de reservas al cancelar pedidos y pruebas de concurrencia.
 - [ ] Bloqueo de preparación hasta disponibilidad completa (D-045).
 - [ ] Estados internos y estados cliente separados; validar mapeo de D-055.
