@@ -20,7 +20,7 @@ begin
   elsif (
     new.grisines_authorized is distinct from old.grisines_authorized
     or new.is_active is distinct from old.is_active
-    or new.auth_user_id is distinct from old.auth_user_id
+    or (new.auth_user_id is distinct from old.auth_user_id and new.auth_user_id is not null)
   ) and coalesce(v_role,'') <> 'admin' then
     raise exception 'Solo Administración puede modificar permisos, estado o vinculación de cuenta del cliente.' using errcode = '42501';
   end if;
