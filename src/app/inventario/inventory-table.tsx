@@ -30,7 +30,7 @@ export default function InventoryTable({ products, balances, canAdjust }: Props)
       setError("Ingresá cantidades enteras y un motivo.");
       return;
     }
-    const movementType = selectedBalance ? "count_adjustment" : "opening_balance";
+    let movementType = selectedBalance ? "count_adjustment" : "opening_balance";
     if (!selectedBalance && (boxesDelta < 0 || looseDelta < 0)) {
       setError("El conteo inicial no puede ser negativo.");
       return;
@@ -40,6 +40,10 @@ export default function InventoryTable({ products, balances, canAdjust }: Props)
       return;
     }
     const packagesDelta = boxesDelta * selectedProduct.units_per_box + looseDelta;
+    if (selectedBalance && packagesDelta === 0) {
+      if (boxesDelta === -1 && looseDelta === selectedProduct.units_per_box) movementType = "box_opening";
+      else { setError("Si el total no cambia, usá la opción de apertura de una caja completa."); return; }
+    }
     setLoading(true); setError(""); setSuccess("");
     const supabase = createClient();
     const { error: rpcError } = await supabase.rpc("record_inventory_movement", {
@@ -55,14 +59,14 @@ export default function InventoryTable({ products, balances, canAdjust }: Props)
       p_notes: null,
     });
     setLoading(false);
-    if (rpcError) { setError(rpcError.message.includes("42501") ? "No tenés permiso para realizar este movimiento." : rpcError.message); return; }
+    if (rpcError) { setError(rpcError.code === "42501" ? "No tenés permiso para realizar este movimiento." : "No se pudo registrar. Revisá el conteo, las reservas y que el stock no quede negativo."); return; }
     setSuccess("Movimiento registrado correctamente.");
     setSelected(null); setBoxes("0"); setLoose("0"); setReason("");
     router.refresh();
   }
 
   return <section className="inventory-content">
-    <div className="inventory-summary"><div><strong>{products.length}</strong><span>Productos activos</span></div><div><strong>{balances.length}</strong><span>Productos con conteo</span></div><div><strong>{products.length - balances.length}</strong><span>Pendientes de conteo</span></div></div>
+    <div className="inventory-summary"><div><strong>{products.length}</strong><span>Productos activos</span></div><div><strong>{products.filter(product => balanceByProduct.has(product.id)).length}</strong><span>Productos con conteo</span></div><div><strong>{products.filter(product => !balanceByProduct.has(product.id)).length}</strong><span>Pendientes de conteo</span></div></div>
     {success && <p className="inventory-success" role="status">{success}</p>}
     <div className="inventory-table-wrap"><table className="inventory-table">
       <thead><tr><th>Producto</th><th>Presentación</th><th>Cajas cerradas</th><th>Paquetes sueltos</th><th>Reservados</th><th>Disponibles</th><th>Estado</th>{canAdjust && <th></th>}</tr></thead>
