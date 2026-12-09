@@ -51,5 +51,6 @@ Estos son roles de especialidad dentro del proceso de trabajo; no implican que h
 - Documento Funcional v1.0: aprobado.
 - Diseño detallado: en progreso; la aceptación global del diseño completo queda pendiente.
 - Estados del pedido: propuesta documentada en `07-estados-del-pedido.md`; correspondencia interna/cliente pendiente de validación final.
-- Selección tecnológica: pendiente; todavía no corresponde.
-- Implementación: pendiente.
+- Implementación: autorizada por el usuario y en curso en `implementation/foundation`.
+- Stack inicial de implementación: Next.js + TypeScript + Supabase; sujeto a verificación técnica y a la configuración del entorno real.
+- No se considera habilitado para producción hasta completar pruebas, infraestructura, respaldos y validación operativa.
