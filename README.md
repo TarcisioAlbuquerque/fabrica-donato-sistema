@@ -29,6 +29,6 @@ Construir el sistema integral de gestión operativa de Fábrica Donatto, manteni
 - Todo el sistema y la aplicación de clientes estarán en español.
 - No inventar datos, equivalencias, reglas operativas ni rendimientos.
 - No volver a pedir información ya proporcionada en el relevamiento.
-- No seleccionar tecnologías ni programar hasta completar y aprobar el diseño funcional correspondiente.
+- La implementación fue autorizada por el usuario y avanza por módulos; toda regla operativa no documentada permanece pendiente y no se inventa.
 - La documentación de este repositorio es exclusiva de Donatto.
 - El repositorio es la fuente de verdad: si un dato no está documentado, se pregunta; no se completa por suposición.
