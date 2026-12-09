@@ -45,6 +45,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (isLogin || isPending) return NextResponse.redirect(new URL("/", request.url));
+  response.headers.set("Cache-Control", "private, no-store, max-age=0");
   return response;
 }
 
