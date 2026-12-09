@@ -27,5 +27,5 @@ $$;
 revoke all on function public.enforce_grisines_permission_admin() from public, anon, authenticated;
 
 create trigger customers_grisines_permission_admin
-before insert or update of grisines_authorized on public.customers
+before insert or update on public.customers
 for each row execute function public.enforce_grisines_permission_admin();
