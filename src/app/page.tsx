@@ -1,5 +1,6 @@
 import { Activity, ClipboardList, Factory, Package, Truck, AlertTriangle, ArrowUpRight, Clock3, Users } from "lucide-react";
 import LogoutButton from "@/components/logout-button";
+import { createClient } from "@/lib/supabase/server";
 
 const modules = [
   { title: "Pedidos", detail: "Recepción, revisión y confirmación", icon: ClipboardList, status: "Módulo base" },
@@ -8,9 +9,17 @@ const modules = [
   { title: "Distribución", detail: "Pedidos listos, rutas y entregas", icon: Truck, status: "Módulo base" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: profile } = user ? await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle() : { data: null };
+  const role = profile?.role ?? "pending";
+  const canSeeOrders = ["admin","sales","preparation","distribution"].includes(role);
+  const canSeeCustomers = ["admin","sales","preparation","distribution"].includes(role);
+  const canSeeProduction = ["admin","production","inventory"].includes(role);
+  const canSeeDistribution = ["admin","distribution"].includes(role);
   return <main className="shell">
-    <aside className="sidebar"><div className="brand"><span className="brand-mark">D</span><div><strong>DONATTO</strong><small>GESTIÓN DE FÁBRICA</small></div></div><div className="side-label">OPERACIÓN</div><nav><a className="active" href="#inicio"><Activity size={17}/> Resumen</a><a href="/pedidos"><ClipboardList size={17}/> Pedidos</a><a href="/clientes"><Users size={17}/> Clientes</a><a href="#produccion"><Factory size={17}/> Producción</a><a href="/inventario"><Package size={17}/> Inventario</a><a href="#distribucion"><Truck size={17}/> Distribución</a></nav><div className="sidebar-foot"><span className="online-dot"/> Entorno de trabajo<br/><small>Configuración inicial</small></div></aside>
+    <aside className="sidebar"><div className="brand"><span className="brand-mark">D</span><div><strong>DONATTO</strong><small>GESTIÓN DE FÁBRICA</small></div></div><div className="side-label">OPERACIÓN</div><nav><a className="active" href="#inicio"><Activity size={17}/> Resumen</a>{canSeeOrders && <a href="/pedidos"><ClipboardList size={17}/> Pedidos</a>}{canSeeCustomers && <a href="/clientes"><Users size={17}/> Clientes</a>}{canSeeProduction && <a href="#produccion"><Factory size={17}/> Producción</a>}<a href="/inventario"><Package size={17}/> Inventario</a>{canSeeDistribution && <a href="#distribucion"><Truck size={17}/> Distribución</a>}</nav><div className="sidebar-foot"><span className="online-dot"/> Entorno de trabajo<br/><small>Configuración inicial</small></div></aside>
     <section className="main" id="inicio"><header className="topbar"><div><span className="eyebrow">SISTEMA OPERATIVO</span><h1>Panel de gestión</h1></div><div className="top-meta"><span className="env-pill">FASE DE IMPLEMENTACIÓN</span><div className="avatar">D</div><LogoutButton /></div></header>
       <section className="welcome"><div><span className="eyebrow light">FÁBRICA DONATTO</span><h2>La operación, en un solo lugar.</h2><p>Gestión conectada de pedidos, producción, inventario y distribución.</p></div><div className="welcome-icon"><Factory size={46} strokeWidth={1.2}/></div></section>
       <div className="section-heading"><div><span className="eyebrow">CENTRO DE OPERACIONES</span><h3>Áreas de trabajo</h3></div><span className="muted">Módulos del sistema</span></div>
