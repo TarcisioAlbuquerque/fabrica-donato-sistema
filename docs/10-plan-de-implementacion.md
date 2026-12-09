@@ -19,7 +19,9 @@
 
 ## Entrega 2 — Inventario terminado
 - [x] Implementar primitiva transaccional de movimientos y apertura de cajas; [ ] completar flujos de reserva, salida y devolución conectados a pedidos.
-- [ ] Conciliación física con protección frente a movimientos concurrentes.
+- [x] Conteo inicial y ajustes físicos desde pantalla protegida por rol.
+- [x] Bloqueo de fila para evitar carreras en movimientos de stock.
+- [ ] Pruebas concurrentes reales en Supabase.
 - [ ] Completar flujos de descartes/devoluciones/ajustes; [x] agregar auditoría automática e inmutabilidad del libro mayor.
 - [ ] Configuración de mínimos y alertas.
 - [ ] Pruebas: cajas/sueltos, reservas, salida parcial, cancelación y devolución.
