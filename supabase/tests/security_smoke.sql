@@ -31,7 +31,7 @@ begin
     raise exception 'Falta la auditoría automática de pedidos.';
   end if;
 
-  if not exists (select 1 from pg_trigger where tgname = 'customers_grisines_permission_admin' and not tgisinternal) then
+  if not exists (select 1 from pg_trigger where tgname = 'customers_admin_fields_guard' and not tgisinternal) then
     raise exception 'Falta la protección de autorización de grisines.';
   end if;
 
