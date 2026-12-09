@@ -96,8 +96,9 @@ create table public.order_items (
   order_id uuid not null references public.orders(id) on delete cascade,
   product_id uuid not null references public.products(id),
   boxes integer not null default 0 check (boxes >= 0),
+  units_per_box_snapshot integer not null check (units_per_box_snapshot > 0),
   loose_packages integer not null default 0 check (loose_packages >= 0),
-  total_packages integer generated always as (boxes * 1 + loose_packages) stored,
+  total_packages integer generated always as (boxes * units_per_box_snapshot + loose_packages) stored,
   created_at timestamptz not null default now()
 );
 
@@ -152,6 +153,28 @@ create table public.raw_materials (
   created_at timestamptz not null default now()
 );
 
+create table public.recipes (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references public.products(id),
+  base_batches integer not null default 6 check (base_batches > 0),
+  version integer not null default 1,
+  is_active boolean not null default true,
+  notes text,
+  created_at timestamptz not null default now(),
+  unique(product_id, version)
+);
+
+create table public.recipe_items (
+  id uuid primary key default gen_random_uuid(),
+  recipe_id uuid not null references public.recipes(id) on delete cascade,
+  raw_material_id uuid not null references public.raw_materials(id),
+  base_quantity numeric(12,3) not null check (base_quantity >= 0),
+  unit text not null default 'g',
+  unique(recipe_id, raw_material_id)
+);
+
+
+
 create table public.audit_log (
   id uuid primary key default gen_random_uuid(),
   actor_id uuid references public.profiles(id),
@@ -187,4 +210,6 @@ alter table public.order_events enable row level security;
 alter table public.production_days enable row level security;
 alter table public.production_items enable row level security;
 alter table public.raw_materials enable row level security;
+alter table public.recipes enable row level security;
+alter table public.recipe_items enable row level security;
 alter table public.audit_log enable row level security;
