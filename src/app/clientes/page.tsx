@@ -17,7 +17,7 @@ export default async function CustomersPage() {
   }
 
   return <main className="inventory-page">
-    <header className="inventory-header"><div><a href="/">← Panel de gestión</a><span className="eyebrow">GESTIÓN COMERCIAL</span><h1>Clientes</h1><p>Contactos, direcciones y autorización individual de grisines.</p></div><span className="inventory-role">{profile?.role === "admin" ? "Administración" : "Ventas"}</span></header>
+    <header className="inventory-header"><div><a href="/">← Panel de gestión</a><span className="eyebrow">GESTIÓN COMERCIAL</span><h1>Clientes</h1><p>Contactos, direcciones y autorización individual de grisines.</p></div><span className="inventory-role">{profile?.role === "admin" ? "Administración" : profile?.role === "sales" ? "Ventas" : "Consulta"}</span></header>
     <CustomerManager customers={customers ?? []} addresses={addresses ?? []} isAdmin={profile?.role === "admin"} canManage={["admin","sales"].includes(profile?.role ?? "")} />
   </main>;
 }
