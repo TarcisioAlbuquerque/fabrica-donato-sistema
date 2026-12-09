@@ -121,6 +121,10 @@ begin
     raise exception 'El movimiento no cuadra con cajas y paquetes sueltos.';
   end if;
 
+  if p_movement_type = 'count_adjustment' and p_packages_delta = 0 then
+    raise exception 'El ajuste de conteo debe modificar el total de paquetes; use apertura de caja para convertir presentación.';
+  end if;
+
   if p_movement_type = 'opening_balance' then
     if p_packages_delta < 0 or p_boxes_delta < 0 or p_loose_delta < 0 or p_reserved_delta <> 0 then
       raise exception 'El saldo inicial debe ser positivo y no reservado.';
