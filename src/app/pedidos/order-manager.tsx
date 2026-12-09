@@ -93,6 +93,7 @@ export default function OrderManager({orders,customers,addresses,products,orderI
   }
 
   async function cancelOrder(orderId:string){
+    if(!window.confirm("¿Cancelar este pedido? Las reservas se liberarán, pero el stock físico no cambiará."))return;
     setLoading(true);setError("");setSuccess("");const supabase=createClient();
     const {error:rpcError}=await supabase.rpc("cancel_internal_order",{p_order_id:orderId});
     setLoading(false);
