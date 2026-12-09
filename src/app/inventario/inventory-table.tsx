@@ -17,7 +17,7 @@ export default function InventoryTable({ products, balances, canAdjust }: Props)
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
-  const balanceByProduct = useMemo(() => new Map(balances.map(item => [item.product_id, item])), [balances]);
+  const balanceByProduct = useMemo(() => new Map<string, Balance>(balances.map(item => [item.product_id, item] as const)), [balances]);
   const selectedProduct = products.find(item => item.id === selected);
   const selectedBalance = selected ? balanceByProduct.get(selected) : undefined;
 
