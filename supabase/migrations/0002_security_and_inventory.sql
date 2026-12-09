@@ -122,7 +122,7 @@ begin
   end if;
 
   if p_movement_type = 'opening_balance' then
-    if p_packages_delta < 0 or p_reserved_delta <> 0 then
+    if p_packages_delta < 0 or p_boxes_delta < 0 or p_loose_delta < 0 or p_reserved_delta <> 0 then
       raise exception 'El saldo inicial debe ser positivo y no reservado.';
     end if;
     if exists (select 1 from public.inventory_movements m where m.product_id = p_product_id and m.movement_type = 'opening_balance') then
@@ -139,13 +139,13 @@ begin
     raise exception 'Liberación de reserva inválida.';
   elsif p_movement_type = 'box_opening' and not (p_boxes_delta = -1 and p_loose_delta = v_units_per_box and p_packages_delta = 0 and p_reserved_delta = 0) then
     raise exception 'La apertura debe convertir una caja en paquetes sueltos sin alterar el total.';
-  elsif p_movement_type = 'production_in' and (p_packages_delta <= 0 or p_reserved_delta <> 0) then
+  elsif p_movement_type = 'production_in' and (p_packages_delta <= 0 or p_boxes_delta < 0 or p_loose_delta < 0 or p_reserved_delta <> 0) then
     raise exception 'El ingreso de producción debe ser positivo.';
-  elsif p_movement_type = 'physical_exit' and (p_packages_delta >= 0 or p_reserved_delta > 0) then
+  elsif p_movement_type = 'physical_exit' and (p_packages_delta >= 0 or p_boxes_delta > 0 or p_loose_delta > 0 or p_reserved_delta > 0) then
     raise exception 'La salida física debe reducir existencias.';
-  elsif p_movement_type in ('return_in') and (p_packages_delta <= 0 or p_reserved_delta <> 0) then
+  elsif p_movement_type in ('return_in') and (p_packages_delta <= 0 or p_boxes_delta < 0 or p_loose_delta < 0 or p_reserved_delta <> 0) then
     raise exception 'La devolución reintegrable debe sumar existencias.';
-  elsif p_movement_type = 'discard' and (p_packages_delta >= 0 or p_reserved_delta <> 0) then
+  elsif p_movement_type = 'discard' and (p_packages_delta >= 0 or p_boxes_delta > 0 or p_loose_delta > 0 or p_reserved_delta <> 0) then
     raise exception 'El descarte debe reducir existencias.';
   end if;
 
