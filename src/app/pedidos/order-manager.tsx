@@ -62,7 +62,7 @@ export default function OrderManager({orders,customers,addresses,products,canCre
     {success&&<p className="inventory-success" role="status">{success}</p>}{error&&<p className="inventory-error" role="alert">{error}</p>}
     {showForm&&<form className="order-form" onSubmit={createOrder}>
       <div className="order-form-title"><span className="eyebrow">NUEVO PEDIDO</span><h2>Registrar pedido</h2><p>La fecha solicitada queda pendiente de confirmación de Donatto.</p></div>
-      <label>Cliente<select value={customerId} onChange={e=>{setCustomerId(e.target.value);setAddressId("");}} required><option value="">Seleccionar cliente…</option>{customers.map(c=><option key={c.id} value={c.id}>{c.business_name||c.first_name+" "+c.last_name}</option>)}</select></label>
+      <label>Cliente<select value={customerId} onChange={e=>{setCustomerId(e.target.value);setAddressId("");}} required><option value="">Seleccionar cliente…</option>{customers.filter(c=>c.is_active).map(c=><option key={c.id} value={c.id}>{c.business_name||c.first_name+" "+c.last_name}</option>)}</select></label>
       <label>Modalidad<select value={fulfillment} onChange={e=>{setFulfillment(e.target.value as "delivery"|"pickup");setAddressId("");}}><option value="delivery">Entrega</option><option value="pickup">Retiro en fábrica</option></select></label>
       {fulfillment==="delivery"&&<label>Dirección<select value={addressId} onChange={e=>setAddressId(e.target.value)} required><option value="">Seleccionar dirección…</option>{customerAddresses.map(a=><option key={a.id} value={a.id}>{a.label?a.label+" · ":""}{a.address}, {a.locality}</option>)}</select></label>}
       <label>Fecha solicitada<input type="date" value={requestedDate} onChange={e=>setRequestedDate(e.target.value)}/></label>
