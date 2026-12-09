@@ -1,0 +1,75 @@
+# 10 — Plan de implementación
+
+## Entrega 0 — Fundamento (iniciada)
+- [x] Crear rama de implementación separada.
+- [x] Crear estructura Next.js/TypeScript.
+- [x] Preparar cliente Supabase.
+- [x] Crear panel visual inicial en español.
+- [x] Crear esquema inicial de dominios y catálogo.
+- [ ] Verificar instalación/build en entorno con Node.
+- [ ] Configurar proyecto Supabase dedicado.
+
+## Entrega 1 — Seguridad y acceso
+- [ ] Definir permisos granulares por rol y usuario.
+- [ ] Implementar políticas RLS explícitas para cada tabla.
+- [ ] Implementar middleware/sesión y flujo de acceso administrativo.
+- [ ] Crear bootstrap seguro del primer administrador.
+- [ ] Pruebas de aislamiento de datos y autorización de grisines.
+- [ ] No habilitar acceso cliente hasta aprobar OTP y controles de sesión.
+
+## Entrega 2 — Inventario terminado
+- [ ] Funciones transaccionales para movimientos, apertura de cajas, reservas y salidas.
+- [ ] Conciliación física con protección frente a movimientos concurrentes.
+- [ ] Descartes, devoluciones, ajustes y auditoría.
+- [ ] Configuración de mínimos y alertas.
+- [ ] Pruebas: cajas/sueltos, reservas, salida parcial, cancelación y devolución.
+
+## Entrega 3 — Pedidos
+- [ ] Alta y revisión de pedidos.
+- [ ] Modificación administrativa con historial y control de versión.
+- [ ] Asignación manual/reasignación de reservas.
+- [ ] Bloqueo de preparación hasta disponibilidad completa (D-045).
+- [ ] Estados internos y estados cliente separados; validar mapeo de D-055.
+- [ ] Etiquetas generadas para revisión e impresión manual.
+
+## Entrega 4 — Producción
+- [ ] Planificación flexible de tandas por sabor.
+- [ ] Motor de recetas versionadas y escalado x6 ÷ 6 × tandas.
+- [ ] Mantener receta base, ajuste planificado y consumo real separados.
+- [ ] Sugerencias priorizadas por faltantes confirmados, mínimos y necesidades administrativas.
+- [ ] Cierre atómico de jornada con cajas y sueltos reales.
+- [ ] Transcribir recetas existentes desde las fuentes originales; no volver a solicitarlas.
+- [ ] Validar rendimientos reales por sabor.
+
+## Entrega 5 — Materias primas y abastecimiento
+- [ ] Recepciones, proveedores, lotes y vencimientos.
+- [ ] Unidades de consumo y compra separadas; equivalencias solo confirmadas.
+- [ ] Umbrales configurables y sugerencias de compra no automáticas.
+- [ ] Definir alcance inicial de FEFO y trazabilidad (P-04).
+
+## Entrega 6 — Preparación, distribución y devoluciones
+- [ ] Cola de pedidos completos listos para preparación.
+- [ ] Selección de pedidos para ruta.
+- [ ] Orden sugerido y orden manual de paradas.
+- [ ] Registro de salida, entrega total/parcial, incidencia y devolución física.
+- [ ] Integración con Google Maps después de validar el flujo.
+
+## Entrega 7 — Aplicación de clientes
+- [ ] Registro OTP y sesión persistente.
+- [ ] Catálogo de talitas y catálogo condicional de grisines.
+- [ ] Carrito con cajas + sueltos y direcciones guardadas.
+- [ ] Envío, historial y volver a pedir.
+- [ ] Estados de cliente y notificaciones.
+- [ ] Pruebas de autorización de grisines en frontend y backend.
+
+## Entrega 8 — Integraciones, validación y despliegue
+- [ ] WhatsApp automático/manual según configuración y consentimiento.
+- [ ] Xprinter: validar modelo, etiqueta y servicio local.
+- [ ] Backups y restauración probada.
+- [ ] Pruebas integrales con roles operativos en un día real.
+- [ ] Carga de saldos físicos iniciales con conteo autorizado.
+- [ ] Despliegue privado, monitoreo y capacitación.
+
+## Criterio de salida a producción
+
+No considerar el sistema operativo hasta completar autenticación, RLS, operaciones críticas transaccionales, pruebas de inventario, respaldo/restauración, carga inicial verificada y aceptación del recorrido operativo. El panel visual por sí solo no constituye una versión productiva.
