@@ -61,8 +61,8 @@ export default function OrderManager({orders,customers,addresses,products,orderI
   const customerAddresses=useMemo(()=>addresses.filter(item=>item.customer_id===customerId),[addresses,customerId]);
   const availableProducts=products.filter(item=>item.is_active&&(item.line==="talitas"||customer?.grisines_authorized));
   const customerName=(id:string)=>{const c=customers.find(item=>item.id===id);return c?(c.business_name||c.first_name+" "+c.last_name):"Cliente"};
-  const productNames=new Map(products.map(product=>[product.id,product.flavor+" · "+(product.line==="talitas"?"Talitas":"Grisines")]));
-  const reservationsByItem=new Map(reservations.map(item=>[item.order_item_id,item.reserved_packages]));
+  const productNames=new Map<string,string>(products.map(product=>[product.id,product.flavor+" · "+(product.line==="talitas"?"Talitas":"Grisines")] as const));
+  const reservationsByItem=new Map<string,number>(reservations.map(item=>[item.order_item_id,item.reserved_packages] as const));
   const itemsByOrder=new Map<string,OrderItemWithReservation[]>();
   for(const item of orderItems){const current=itemsByOrder.get(item.order_id)||[];current.push({...item,reservedPackages:reservationsByItem.get(item.id)||0});itemsByOrder.set(item.order_id,current);}
 
