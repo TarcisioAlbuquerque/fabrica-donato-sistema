@@ -125,7 +125,6 @@ as $$
 declare
   v_role text;
   v_order public.orders%rowtype;
-  v_grisines_authorized boolean;
 begin
   v_role := public.current_app_role();
   if coalesce(v_role,'') not in ('admin','sales') then
@@ -139,20 +138,6 @@ begin
   end if;
   if not exists (select 1 from public.order_items oi where oi.order_id = p_order_id) then
     raise exception 'No se puede confirmar un pedido sin productos.';
-  end if;
-
-  select c.grisines_authorized into v_grisines_authorized
-  from public.customers c
-  where c.id = v_order.customer_id and c.is_active = true
-  for share;
-  if not found then raise exception 'El cliente está inactivo.'; end if;
-
-  if not v_grisines_authorized and exists (
-    select 1 from public.order_items oi
-    join public.products p on p.id = oi.product_id
-    where oi.order_id = p_order_id and p.line = 'grisines'
-  ) then
-    raise exception 'La autorización de grisines del cliente ya no está vigente.' using errcode = '42501';
   end if;
 
   update public.orders
