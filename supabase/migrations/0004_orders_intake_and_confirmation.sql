@@ -1,6 +1,14 @@
 -- Donatto · recepción, confirmación y asignación administrativa de reservas.
 -- La confirmación comercial no reserva automáticamente: Administración asigna reservas (D-053).
 
+alter table public.order_items
+  add constraint order_items_positive_quantity check (boxes > 0 or loose_packages > 0),
+  add constraint order_items_one_product_per_order unique (order_id, product_id);
+
+alter table public.orders
+  add constraint orders_fulfillment_address_check
+  check ((fulfillment = 'delivery' and address_id is not null) or (fulfillment = 'pickup' and address_id is null));
+
 create table public.order_item_reservations (
   id uuid primary key default gen_random_uuid(),
   order_item_id uuid not null unique references public.order_items(id),
@@ -44,6 +52,9 @@ begin
 
   if p_items is null or jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
     raise exception 'El pedido debe contener al menos un producto.';
+  end if;
+  if jsonb_array_length(p_items) > 50 then
+    raise exception 'El pedido supera el máximo permitido de 50 renglones.';
   end if;
 
   select c.grisines_authorized into v_grisines_authorized
@@ -279,9 +290,6 @@ $$;
 
 revoke all on function public.set_order_reservations(uuid, jsonb) from public, anon;
 grant execute on function public.set_order_reservations(uuid, jsonb) to authenticated;
-
-create policy order_item_reservations_admin_read on public.order_item_reservations
-for select to authenticated using (public.has_any_role(array['admin','sales','preparation','distribution']));
 
 create trigger audit_order_item_reservations
 after insert or update or delete on public.order_item_reservations
